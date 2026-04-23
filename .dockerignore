@@ -1,0 +1,13 @@
+.git
+.idea
+.next
+node_modules
+npm-debug.log
+.env
+.env.*
+coverage
+Dockerfile
+deploy
+assets
+docs
+specs

@@ -1,0 +1,104 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: giftbox-service-site
+  namespace: wukongim
+data:
+  APP_URL: "https://giftbox-test.dr-coffee.com"
+  SESSION_COOKIE_NAME: "giftbox_session"
+  NEXT_TELEMETRY_DISABLED: "1"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: giftbox-service-site
+  namespace: wukongim
+  labels:
+    app: giftbox-service-site
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: giftbox-service-site
+  template:
+    metadata:
+      labels:
+        app: giftbox-service-site
+    spec:
+      imagePullSecrets:
+        - name: aliyun-registry-secret
+      containers:
+        - name: web
+          image: dr-acr-registry.cn-hangzhou.cr.aliyuncs.com/dr-coffee/giftbox-service-site:test
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: giftbox-service-site
+            - secretRef:
+                name: giftbox-service-site-env
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: giftbox-service-site
+  namespace: wukongim
+  labels:
+    app: giftbox-service-site
+spec:
+  type: ClusterIP
+  selector:
+    app: giftbox-service-site
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: giftbox-service-site
+  namespace: wukongim
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - giftbox-test.dr-coffee.com
+      secretName: giftbox-service-site-tls
+  rules:
+    - host: giftbox-test.dr-coffee.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: giftbox-service-site
+                port:
+                  number: 80

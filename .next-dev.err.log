@@ -1,0 +1,24 @@
+ ⨯ ./app/globals.css
+Module not found: Can't resolve 'E:\go\src\github\giftbox-service-site-starter\app\globals.css'
+
+https://nextjs.org/docs/messages/module-not-found
+<w> [webpack.cache.PackFileCacheStrategy] Skipped not serializable cache item 'Compilation/modules|javascript/auto|E:\go\src\github\giftbox-service-site-starter\node_modules\next\dist\build\webpack\loaders\next-flight-css-loader.js??ruleSet[1].rules[14].oneOf[10].use[0]!E:\go\src\github\giftbox-service-site-starter\node_modules\next\dist\compiled\mini-css-extract-plugin\loader.js??ruleSet[1].rules[14].oneOf[10].use[1]!E:\go\src\github\giftbox-service-site-starter\node_modules\next\dist\build\webpack\loaders\css-loader\src\index.js??ruleSet[1].rules[14].oneOf[10].use[2]!E:\go\src\github\giftbox-service-site-starter\node_modules\next\dist\build\webpack\loaders\postcss-loader\src\index.js??ruleSet[1].rules[14].oneOf[10].use[3]!E:\go\src\github\giftbox-service-site-starter\app\globals.css|app-pages-browser': No serializer registered for ModuleNotFoundError
+<w> while serializing webpack/lib/cache/PackFileCacheStrategy.PackContentItems -> webpack/lib/NormalModule -> webpack/lib/ModuleBuildError -> ModuleNotFoundError
+ ⨯ ./app/globals.css:273:3
+Syntax error: E:\go\src\github\giftbox-service-site-starter\app\globals.css The `text-white/82` class does not exist. If `text-white/82` is a custom class, make sure it is defined within a `@layer` directive.
+
+ [90m 271 | [39m
+ [90m 272 | [39m[33m.home-hero-copy[39m > p[33m:[39m[36mnot[39m[36m(.eyebrow)[39m [33m{[39m
+[1m[31m>[39m[22m[90m 273 | [39m  [36m@apply[39m mt-5 max-w-2xl text-base leading-8 text-white/82 md[33m:[39mtext-lg[33m;[39m
+ [90m     | [39m  [1m[31m^[39m[22m
+ [90m 274 | [39m[33m}[39m
+ [90m 275 | [39m
+ ⨯ ./app/globals.css:273:3
+Syntax error: E:\go\src\github\giftbox-service-site-starter\app\globals.css The `text-white/82` class does not exist. If `text-white/82` is a custom class, make sure it is defined within a `@layer` directive.
+
+ [90m 271 | [39m
+ [90m 272 | [39m[33m.home-hero-copy[39m > p[33m:[39m[36mnot[39m[36m(.eyebrow)[39m [33m{[39m
+[1m[31m>[39m[22m[90m 273 | [39m  [36m@apply[39m mt-5 max-w-2xl text-base leading-8 text-white/82 md[33m:[39mtext-lg[33m;[39m
+ [90m     | [39m  [1m[31m^[39m[22m
+ [90m 274 | [39m[33m}[39m
+ [90m 275 | [39m

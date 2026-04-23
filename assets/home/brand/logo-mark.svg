@@ -1,0 +1,70 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Gift box service logo mark</title>
+  <desc id="desc">Circular mark with rice, sake cup, and gift box.</desc>
+  <defs>
+    <style>
+      .mark { fill: #143421; }
+      .line { stroke: #143421; stroke-linecap: round; stroke-linejoin: round; }
+      .cut { stroke: #fbf8f0; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <circle cx="256" cy="256" r="208" class="line" stroke-width="22"/>
+  <circle cx="256" cy="256" r="164" class="line" stroke-width="6"/>
+
+  <g class="mark">
+    <path d="M118 379c-38-44-53-94-47-151 19 65 47 114 96 158-18-1-34-3-49-7Z"/>
+    <path d="M155 389c-43-26-69-58-86-100 31 34 64 63 113 82-9 8-18 14-27 18Z"/>
+    <path d="M117 316c8-40 25-72 53-95-17 42-21 82-9 119-17-6-31-14-44-24Z"/>
+    <path d="M161 371c-12-34-9-64 9-91 0 39 10 67 32 91-14 3-27 3-41 0Z"/>
+    <path d="M394 379c38-44 53-94 47-151-19 65-47 114-96 158 18-1 34-3 49-7Z"/>
+    <path d="M357 389c43-26 69-58 86-100-31 34-64 63-113 82 9 8 18 14 27 18Z"/>
+    <path d="M395 316c-8-40-25-72-53-95 17 42 21 82 9 119 17-6 31-14 44-24Z"/>
+    <path d="M351 371c12-34 9-64-9-91 0 39-10 67-32 91 14 3 27 3 41 0Z"/>
+  </g>
+
+  <g class="line" stroke-width="8">
+    <path d="M108 215c15-63 52-104 107-124"/>
+    <path d="M404 215c-15-63-52-104-107-124"/>
+  </g>
+
+  <g class="mark">
+    <ellipse cx="106" cy="205" rx="12" ry="24" transform="rotate(18 106 205)"/>
+    <ellipse cx="122" cy="163" rx="12" ry="24" transform="rotate(28 122 163)"/>
+    <ellipse cx="151" cy="127" rx="12" ry="24" transform="rotate(45 151 127)"/>
+    <ellipse cx="189" cy="102" rx="12" ry="24" transform="rotate(65 189 102)"/>
+    <ellipse cx="140" cy="199" rx="13" ry="25" transform="rotate(62 140 199)"/>
+    <ellipse cx="162" cy="157" rx="13" ry="25" transform="rotate(68 162 157)"/>
+    <ellipse cx="197" cy="129" rx="13" ry="25" transform="rotate(83 197 129)"/>
+    <ellipse cx="234" cy="112" rx="12" ry="22" transform="rotate(91 234 112)"/>
+    <ellipse cx="406" cy="205" rx="12" ry="24" transform="rotate(-18 406 205)"/>
+    <ellipse cx="390" cy="163" rx="12" ry="24" transform="rotate(-28 390 163)"/>
+    <ellipse cx="361" cy="127" rx="12" ry="24" transform="rotate(-45 361 127)"/>
+    <ellipse cx="323" cy="102" rx="12" ry="24" transform="rotate(-65 323 102)"/>
+    <ellipse cx="372" cy="199" rx="13" ry="25" transform="rotate(-62 372 199)"/>
+    <ellipse cx="350" cy="157" rx="13" ry="25" transform="rotate(-68 350 157)"/>
+    <ellipse cx="315" cy="129" rx="13" ry="25" transform="rotate(-83 315 129)"/>
+    <ellipse cx="278" cy="112" rx="12" ry="22" transform="rotate(-91 278 112)"/>
+  </g>
+
+  <g>
+    <path class="mark" d="M185 174h142l24 30H161l24-30Z"/>
+    <path class="mark" d="M159 212h84v62h-84v-62Z"/>
+    <path class="mark" d="M269 212h84v62h-84v-62Z"/>
+    <path class="mark" d="M159 290h84v64h-84v-64Z"/>
+    <path class="mark" d="M269 290h84v64h-84v-64Z"/>
+    <path class="cut" d="M166 279c46 5 76 4 90-1 14 5 44 6 90 1" stroke-width="12"/>
+    <path class="cut" d="M256 209v147" stroke-width="12"/>
+    <path class="cut" d="M253 276c-32 3-58-3-65-17-8-15 5-29 24-25 19 4 32 23 41 42Z" stroke-width="12"/>
+    <path class="cut" d="M259 276c32 3 58-3 65-17 8-15-5-29-24-25-19 4-32 23-41 42Z" stroke-width="12"/>
+    <path class="cut" d="M256 280c-16 18-31 31-49 43" stroke-width="12"/>
+    <path class="cut" d="M256 280c16 18 31 31 49 43" stroke-width="12"/>
+  </g>
+
+  <g>
+    <path class="mark" d="M197 380c0-29 118-29 118 0 0 43-24 70-59 70s-59-27-59-70Z"/>
+    <ellipse cx="256" cy="380" rx="59" ry="22" fill="#fbf8f0"/>
+    <ellipse cx="256" cy="380" rx="50" ry="15" class="line" stroke-width="8"/>
+    <path class="mark" d="M231 446h50c-3 12-14 18-25 18s-22-6-25-18Z"/>
+  </g>
+</svg>

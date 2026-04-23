@@ -1,0 +1,29 @@
+
+> giftbox-service-site-starter@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.5.15
+   - Local:        http://localhost:3000
+   - Network:      http://10.1.0.4:3000
+   - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 2.5s
+ ○ Compiling / ...
+ ✓ Compiled / in 1974ms (649 modules)
+ HEAD / 200 in 2220ms
+ HEAD / 200 in 42ms
+ ✓ Compiled /service in 370ms (656 modules)
+ GET /service 200 in 528ms
+ ✓ Compiled /api/auth/session in 254ms (671 modules)
+ GET /api/auth/session 401 in 361ms
+ ✓ Compiled in 392ms (634 modules)
+ GET /service 200 in 263ms
+ GET /service 200 in 17ms
+ ✓ Compiled in 184ms (260 modules)
+ GET /service 200 in 48ms
+ ✓ Compiled in 151ms (634 modules)
+ GET /service 200 in 189ms
+ GET /service 200 in 16ms
+ ○ Compiling /_error ...
+ GET /service 500 in 2786ms
