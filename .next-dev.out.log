@@ -8,22 +8,68 @@
    - Environments: .env
 
  ✓ Starting...
- ✓ Ready in 2.5s
+ ✓ Ready in 2.7s
  ○ Compiling / ...
- ✓ Compiled / in 1974ms (649 modules)
- HEAD / 200 in 2220ms
- HEAD / 200 in 42ms
- ✓ Compiled /service in 370ms (656 modules)
- GET /service 200 in 528ms
- ✓ Compiled /api/auth/session in 254ms (671 modules)
- GET /api/auth/session 401 in 361ms
- ✓ Compiled in 392ms (634 modules)
- GET /service 200 in 263ms
- GET /service 200 in 17ms
- ✓ Compiled in 184ms (260 modules)
- GET /service 200 in 48ms
- ✓ Compiled in 151ms (634 modules)
- GET /service 200 in 189ms
- GET /service 200 in 16ms
- ○ Compiling /_error ...
- GET /service 500 in 2786ms
+ ✓ Compiled / in 1958ms (651 modules)
+ GET / 200 in 2234ms
+ ✓ Compiled /api/home in 483ms (671 modules)
+ GET /api/auth/session 401 in 608ms
+ GET / 200 in 159ms
+ GET /api/home?locale=zh-CN 200 in 2214ms
+ GET /api/home?locale=ja 200 in 2340ms
+ GET /api/home?locale=zh-CN 200 in 950ms
+ GET / 200 in 92ms
+ ✓ Compiled /boxes/[slug] in 219ms (680 modules)
+ GET /boxes/niigata-fermentation-box 200 in 697ms
+ ✓ Compiled /api/boxes/[slug] in 119ms (682 modules)
+ GET /api/boxes/niigata-fermentation-box?locale=zh-CN 200 in 1280ms
+ GET /api/boxes/niigata-fermentation-box?locale=zh-CN 200 in 1386ms
+ GET / 200 in 116ms
+ ✓ Compiled /videos/[slug] in 254ms (703 modules)
+ ✓ Compiled in 122ms (267 modules)
+ GET /videos/niigata-pairing-intro 200 in 665ms
+ GET /videos/niigata-pairing-intro 200 in 28ms
+ GET /videos/niigata-pairing-intro 200 in 41ms
+ ✓ Compiled /api/videos/[slug] in 138ms (691 modules)
+ GET /api/videos/niigata-pairing-intro?locale=zh-CN 200 in 933ms
+ GET /api/videos/niigata-pairing-intro?locale=zh-CN 200 in 935ms
+ GET /videos/niigata-pairing-intro 200 in 192ms
+ GET /api/auth/session 401 in 32ms
+ GET /api/videos/niigata-pairing-intro?locale=ja 200 in 412ms
+ GET /api/videos/niigata-pairing-intro?locale=zh-CN 200 in 406ms
+ GET / 200 in 26ms
+ GET /api/home?locale=zh-CN 200 in 899ms
+ GET /api/home?locale=zh-CN 200 in 1299ms
+ ✓ Compiled /service in 294ms (712 modules)
+ GET /service 200 in 352ms
+ GET /service 200 in 20ms
+ ✓ Compiled /api/pages/service in 156ms (700 modules)
+ GET /api/pages/service?locale=zh-CN 200 in 406ms
+ GET /api/pages/service?locale=zh-CN 200 in 411ms
+ ✓ Compiled /videos in 332ms (705 modules)
+ GET /videos 200 in 391ms
+ ✓ Compiled /api/videos in 324ms (709 modules)
+ GET /api/videos?locale=zh-CN 200 in 605ms
+ GET /api/videos-page?locale=zh-CN 200 in 654ms
+ GET /api/videos?locale=zh-CN 200 in 735ms
+ GET /api/videos-page?locale=zh-CN 200 in 856ms
+ ✓ Compiled /api/videos/play in 372ms (721 modules)
+ POST /api/videos/play 200 in 711ms
+ GET /api/videos/niigata-pairing-intro?locale=zh-CN 200 in 762ms
+ ✓ Compiled /faq in 388ms (728 modules)
+ GET /faq 200 in 469ms
+ ✓ Compiled /api/faq in 199ms (730 modules)
+ GET /api/faq?locale=zh-CN 200 in 400ms
+ GET /api/faq?locale=zh-CN 200 in 452ms
+ GET /videos 200 in 49ms
+ GET /api/videos?locale=zh-CN 200 in 255ms
+ GET /api/videos?locale=zh-CN 200 in 295ms
+ GET /api/videos-page?locale=zh-CN 200 in 374ms
+ GET /api/videos-page?locale=zh-CN 200 in 404ms
+ POST /api/videos/play 200 in 301ms
+ GET /api/videos/niigata-pairing-intro?locale=zh-CN 200 in 340ms
+ ✓ Compiled /contact in 280ms (737 modules)
+ GET /contact 200 in 337ms
+ GET /service 200 in 25ms
+ GET /api/pages/service?locale=zh-CN 200 in 169ms
+ GET /api/pages/service?locale=zh-CN 200 in 202ms

@@ -3,6 +3,8 @@ import { NewsletterConsentEventType, NewsletterSubscriberStatus } from '@prisma/
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { normalizeEmail } from '@/lib/server/email'
+import { shouldExposeMailDebugInfo } from '@/lib/server/mailer'
+import { sendNewsletterConfirmationEmail } from '@/lib/server/notifications'
 import { getRequestMetadata } from '@/lib/server/request'
 import { createOpaqueToken, hashOpaqueToken } from '@/lib/server/token'
 
@@ -32,14 +34,6 @@ function validationErrorResponse(fieldErrors: Record<string, string[] | undefine
     },
     { status: 400 },
   )
-}
-
-function createConfirmationUrl(request: Request, token: string) {
-  const baseUrl = process.env.APP_URL || new URL(request.url).origin
-  const confirmationUrl = new URL('/api/newsletter/confirm', baseUrl)
-  confirmationUrl.searchParams.set('token', token)
-
-  return confirmationUrl.toString()
 }
 
 export async function POST(request: Request) {
@@ -138,6 +132,28 @@ export async function POST(request: Request) {
       },
     })
 
+    const delivery = await sendNewsletterConfirmationEmail({
+      request,
+      email: subscriber.email,
+      token: rawToken,
+      expiresAt,
+    })
+
+    if (!delivery.delivered) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: 'NEWSLETTER_CONFIRMATION_DELIVERY_UNAVAILABLE',
+          message: '確認メールの送信設定がまだ完了していません。時間をおいて再度お試しください。',
+          error: {
+            formErrors: ['確認メールの送信設定がまだ完了していません。時間をおいて再度お試しください。'],
+            fieldErrors: {},
+          },
+        },
+        { status: 503 },
+      )
+    }
+
     return NextResponse.json({
       ok: true,
       code: 'NEWSLETTER_CONFIRMATION_PENDING',
@@ -146,18 +162,18 @@ export async function POST(request: Request) {
         email: subscriber.email,
         status: subscriber.status,
       },
-      confirmationUrl: createConfirmationUrl(request, rawToken),
+      confirmationUrl: shouldExposeMailDebugInfo(delivery) ? delivery.confirmationUrl : undefined,
       confirmationExpiresAt: expiresAt.toISOString(),
-      provider: 'benchmark-email-planned',
+      provider: delivery.provider,
     })
   } catch {
     return NextResponse.json(
       {
         ok: false,
         code: 'NEWSLETTER_SUBSCRIBE_FAILED',
-        message: '現在メルマガ登録を受け付けできません。時間をおいて再度お試しください。',
+        message: '現在メールマガジン登録を受け付けできません。時間をおいて再度お試しください。',
         error: {
-          formErrors: ['現在メルマガ登録を受け付けできません。時間をおいて再度お試しください。'],
+          formErrors: ['現在メールマガジン登録を受け付けできません。時間をおいて再度お試しください。'],
           fieldErrors: {},
         },
       },

@@ -2,114 +2,176 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { useEffect, useMemo, useState } from 'react'
 import { useLocale } from '@/components/locale-provider'
+import { useCmsJson } from '@/lib/cms/client'
+import type { VideoDetailResponse, VideoListResponse, VideoSummary, VideosPageResponse } from '@/lib/cms/types'
 
-const videoCopy = {
+function youtubeEmbedUrl(videoId: string) {
+  return `https://www.youtube.com/embed/${videoId}?rel=0`
+}
+
+const uiCopy = {
   ja: {
-    kicker: '動画とレシピ',
-    title: 'レシピ動画を、ギフトボックスの価値を深める続きの体験に。',
-    description:
-      'YouTube動画は単なる補足ではなく、開封後の料理、盛り付け、ペアリングを導くコンテンツです。公開コンテンツとして見せながら、将来の会員向け拡張にもつながる構成にします。',
-    featuredTitle: '今月のおすすめ動画',
-    featuredDescription:
-      '料理の手順、日本酒との合わせ方、地域の背景を一本の流れで見せる代表動画を想定しています。',
-    featuredPoints: ['レシピカードと同じ順番で見られる', 'QRコードから迷わず到達できる', 'SNSで共有しやすい短い導線'],
-    themesTitle: '動画テーマ案',
-    themesLead: '公開サイトの段階では、実動画が揃う前でも見せ方と導線を先に確認できます。',
-    themes: [
-      {
-        title: '季節の晩酌レシピ',
-        description: '旬の食材と日本酒の組み合わせを、短く分かりやすい料理動画として紹介します。',
-      },
-      {
-        title: '郷土料理を味わう',
-        description: '料理の背景や地域の物語を添え、箱の中身に編集的な深みを加えます。',
-      },
-      {
-        title: 'ギフトの楽しみ方',
-        description: '開封、盛り付け、贈った相手との過ごし方まで、利用シーンを想起させます。',
-      },
-      {
-        title: '日本酒ペアリング入門',
-        description: '初心者でも選び方や合わせ方が分かる、安心感のある導入コンテンツです。',
-      },
-    ],
-    flowTitle: 'QRからYouTubeへ、自然につながる導線',
-    flowItems: ['箱に同梱されたレシピカードを見る', 'QRコードを読み取る', '料理動画で手順を確認する', '食卓で日本酒と一緒に味わう'],
-    primaryCta: '会員登録ページへ',
-    secondaryCta: '問い合わせる',
+    loading: '動画ページを読み込んでいます...',
+    empty: '公開中の動画がありません。',
+    heroTitle: '動画とレシピ',
+    heroDescription: '公開中の動画をページ内で視聴できます。',
+    featuredLabel: '今月の主推し',
+    listTitle: '公開中の動画一覧',
+    playInline: 'ページ内で再生',
+    viewDetail: '詳細を見る',
+    recipeTitle: '関連レシピ',
+    playIcon: '▶',
   },
   'zh-CN': {
-    kicker: '视频与食谱',
-    title: '让食谱视频成为礼盒价值的延伸体验。',
-    description:
-      'YouTube视频不是附属内容，而是开盒后料理、摆盘和搭配的引导。第一版先作为公开内容展示，同时保留后续会员扩展空间。',
-    featuredTitle: '本月推荐视频',
-    featuredDescription: '用一条代表视频讲清料理步骤、日本酒搭配和地域背景。',
-    featuredPoints: ['和食谱卡顺序一致', '从QR码自然到达', '适合SNS分享'],
-    themesTitle: '视频主题案',
-    themesLead: '即使真实视频还没齐，也能先确认展示方式和导线。',
-    themes: [
-      { title: '季节晚酌食谱', description: '围绕当季食材和日本酒搭配制作短视频。' },
-      { title: '品味地方料理', description: '加入料理背景和地域故事，提升内容深度。' },
-      { title: '礼盒使用方式', description: '展示开箱、摆盘和送礼场景。' },
-      { title: '日本酒搭配入门', description: '降低新用户理解日本酒的门槛。' },
-    ],
-    flowTitle: '从QR码自然连接到YouTube',
-    flowItems: ['查看随盒食谱卡', '读取QR码', '通过料理视频确认步骤', '在餐桌上与日本酒一起品尝'],
-    primaryCta: '前往会员注册',
-    secondaryCta: '联系咨询',
+    loading: '正在读取视频页面...',
+    empty: '当前还没有公开的视频。',
+    heroTitle: '视频与食谱',
+    heroDescription: '可以直接在页面内播放公开中的视频。',
+    featuredLabel: '本月主推',
+    listTitle: '公开中的视频一览',
+    playInline: '页内播放',
+    viewDetail: '查看详情',
+    recipeTitle: '关联食谱',
+    playIcon: '▶',
   },
 } as const
 
 export default function VideosPage() {
   const { locale } = useLocale()
-  const copy = videoCopy[locale]
+  const videosPage = useCmsJson<VideosPageResponse>(`/api/videos-page?locale=${encodeURIComponent(locale)}`)
+  const videos = useCmsJson<VideoListResponse>(`/api/videos?locale=${encodeURIComponent(locale)}`)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [detail, setDetail] = useState<VideoDetailResponse | null>(null)
+  const copy = uiCopy[locale]
+
+  const items = videos.data?.items ?? []
+  const selectedVideo = useMemo<VideoSummary | null>(() => {
+    const preferredId = selectedId ?? videosPage.data?.featuredVideo?.id ?? videos.data?.featuredVideo?.id ?? items[0]?.id ?? null
+    return items.find((item) => item.id === preferredId) ?? videosPage.data?.featuredVideo ?? videos.data?.featuredVideo ?? items[0] ?? null
+  }, [items, selectedId, videos.data?.featuredVideo, videosPage.data?.featuredVideo])
+
+  useEffect(() => {
+    if (!selectedVideo) {
+      return
+    }
+
+    let cancelled = false
+    const currentVideo = selectedVideo
+
+    async function loadDetail() {
+      const response = await fetch(`/api/videos/${currentVideo.slug}?locale=${encodeURIComponent(locale)}`, { cache: 'no-store' })
+      const payload = (await response.json().catch(() => null)) as VideoDetailResponse | null
+
+      if (!cancelled && response.ok) {
+        setDetail(payload)
+      }
+    }
+
+    void loadDetail()
+    void fetch('/api/videos/play', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ videoId: currentVideo.id }),
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [locale, selectedVideo])
+
+  if (videosPage.isLoading || videos.isLoading || videosPage.error || videos.error || !selectedVideo) {
+    return (
+      <div className="section-space">
+        <div className="container-page">
+          <section className="soft-panel">
+            <p className="section-copy">{videosPage.isLoading || videos.isLoading ? copy.loading : videosPage.error ?? videos.error ?? copy.empty}</p>
+          </section>
+        </div>
+      </div>
+    )
+  }
+
+  const settings = videosPage.data?.settings
+  const secondary = videosPage.data?.secondaryFeaturedVideos ?? []
 
   return (
     <main className="section-space content-page">
       <div className="container-page space-y-20">
         <section className="content-hero">
           <div className="space-y-6">
-            <p className="eyebrow">{copy.kicker}</p>
-            <h1 className="section-title">{copy.title}</h1>
-            <p className="section-copy max-w-2xl">{copy.description}</p>
+            <p className="eyebrow">{settings?.hero.kicker ?? 'VIDEO / RECIPE'}</p>
+            <h1 className="section-title">{settings?.hero.title ?? copy.heroTitle}</h1>
+            <p className="section-copy max-w-2xl">{settings?.hero.description ?? copy.heroDescription}</p>
           </div>
           <div className="content-hero-visual video-photo-hero">
-            <Image src="/assets/home/hero/hero-video-thumbnail.webp" alt="料理動画のサムネイル" fill priority sizes="(min-width: 1024px) 52vw, 100vw" />
-            <div className="video-photo-caption">
-              <span className="video-play-mark" aria-hidden="true">
-                ▶
-              </span>
-              <p>{copy.featuredTitle}</p>
-              <h2>{copy.featuredTitle}</h2>
-              <span>{copy.featuredDescription}</span>
+            <Image src={selectedVideo.thumbnailUrl ?? '/assets/home/hero/hero-video-thumbnail.webp'} alt={selectedVideo.title} fill priority sizes="(min-width: 1024px) 52vw, 100vw" />
+          </div>
+        </section>
+
+        <section className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+          <div className="space-y-5">
+            <div className="aspect-video overflow-hidden rounded-[1.5rem] bg-stone-950">
+              <iframe
+                key={selectedVideo.id}
+                title={selectedVideo.title}
+                src={youtubeEmbedUrl(selectedVideo.youtubeVideoId)}
+                className="h-full w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
             </div>
-            <div className="video-point-row">
-              {copy.featuredPoints.map((point) => (
-                <span key={point}>{point}</span>
-              ))}
+            <div className="content-section-intro">
+              <p className="eyebrow">{settings?.featuredSectionTitle ?? copy.featuredLabel}</p>
+              <h2>{selectedVideo.title}</h2>
+              <p>{detail?.video?.body ?? selectedVideo.body}</p>
             </div>
           </div>
+
+          <aside className="soft-panel space-y-4">
+            <p className="eyebrow">{copy.featuredLabel}</p>
+            <button type="button" className="w-full text-left" onClick={() => setSelectedId(videosPage.data?.featuredVideo?.id ?? selectedVideo.id)}>
+              <span className="block text-lg font-semibold text-stone-950">{videosPage.data?.featuredVideo?.title ?? selectedVideo.title}</span>
+              <span className="mt-2 block text-sm leading-7 text-stone-600">{videosPage.data?.featuredVideo?.summary ?? selectedVideo.summary}</span>
+            </button>
+            {secondary.length > 0 ? (
+              <div className="space-y-3 border-t border-line pt-4">
+                {secondary.map((item) => (
+                  <button key={item.id} type="button" className="block w-full rounded-xl border border-line bg-white p-3 text-left text-sm text-stone-700" onClick={() => setSelectedId(item.id)}>
+                    {item.title}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </aside>
         </section>
 
         <section className="space-y-8">
           <div className="content-section-intro max-w-3xl">
-            <p className="eyebrow">{copy.themesTitle}</p>
-            <h2>{copy.themesTitle}</h2>
-            <p>{copy.themesLead}</p>
+            <p className="eyebrow">{settings?.listSectionTitle ?? copy.listTitle}</p>
+            <h2>{settings?.listSectionTitle ?? copy.listTitle}</h2>
+            {settings?.listSectionDescription ? <p>{settings.listSectionDescription}</p> : null}
           </div>
           <div className="grid gap-6 md:grid-cols-2">
-            {copy.themes.map((theme) => (
-              <article key={theme.title} className="video-theme-card">
-                <div className="video-thumb-photo" aria-hidden="true">
-                  <Image src="/assets/home/hero/hero-video-thumbnail.webp" alt="" fill sizes="(min-width: 768px) 24vw, 100vw" />
-                  <span>▶</span>
-                </div>
+            {items.map((item) => (
+              <article key={item.id} className="video-theme-card">
+                <button type="button" className="video-thumb-photo w-full" onClick={() => setSelectedId(item.id)}>
+                  <Image src={item.thumbnailUrl ?? '/assets/home/hero/hero-video-thumbnail.webp'} alt="" fill sizes="(min-width: 768px) 24vw, 100vw" />
+                  <span>{copy.playIcon}</span>
+                </button>
                 <div>
-                  <p className="video-tag">YouTube</p>
-                  <h3>{theme.title}</h3>
-                  <p>{theme.description}</p>
+                  <p className="video-tag">{item.relatedBox?.title ?? 'YouTube'}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <button type="button" className="cta-primary" onClick={() => setSelectedId(item.id)}>
+                      {copy.playInline}
+                    </button>
+                    <Link href={`/videos/${item.slug}`} className="cta-secondary">
+                      {copy.viewDetail}
+                    </Link>
+                  </div>
                 </div>
               </article>
             ))}
@@ -118,24 +180,29 @@ export default function VideosPage() {
 
         <section className="content-band">
           <div className="content-section-intro">
-            <p className="eyebrow">{copy.flowTitle}</p>
-            <h2>{copy.flowTitle}</h2>
+            <p className="eyebrow">{settings?.recipeSectionTitle ?? copy.recipeTitle}</p>
+            <h2>{settings?.recipeSectionTitle ?? copy.recipeTitle}</h2>
+            {settings?.recipeSectionDescription ? <p>{settings.recipeSectionDescription}</p> : null}
           </div>
-          <div className="video-flow">
-            {copy.flowItems.map((item, index) => (
-              <div key={item} className="video-flow-step">
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <p>{item}</p>
-              </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            {(detail?.recipes ?? []).map((recipe) => (
+              <article key={recipe.id} className="quiet-card">
+                <h3>{recipe.title}</h3>
+                <p>{recipe.summary}</p>
+              </article>
             ))}
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/register" className="cta-primary">
-              {copy.primaryCta}
-            </Link>
-            <Link href="/contact" className="cta-secondary">
-              {copy.secondaryCta}
-            </Link>
+            {settings?.bottomPrimaryCtaLabel && settings.bottomPrimaryCtaHref ? (
+              <Link href={settings.bottomPrimaryCtaHref} className="cta-primary">
+                {settings.bottomPrimaryCtaLabel}
+              </Link>
+            ) : null}
+            {settings?.bottomSecondaryCtaLabel && settings.bottomSecondaryCtaHref ? (
+              <Link href={settings.bottomSecondaryCtaHref} className="cta-secondary">
+                {settings.bottomSecondaryCtaLabel}
+              </Link>
+            ) : null}
           </div>
         </section>
       </div>

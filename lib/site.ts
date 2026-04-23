@@ -24,9 +24,9 @@ export const siteConfig = {
   },
   nav: {
     ja: [
-      { href: '/service', label: 'サービスについて' },
+      { href: '/service', label: 'サービス紹介' },
       { href: '/experience', label: '体験内容' },
-      { href: '/videos', label: '動画・レシピ' },
+      { href: '/videos', label: '動画とレシピ' },
       { href: '/faq', label: 'よくある質問' },
       { href: '/contact', label: 'お問い合わせ' },
     ],
@@ -52,7 +52,7 @@ export const siteConfig = {
     ja: {
       label: '表示言語',
       ja: '日本語',
-      zh: '簡体中文（テスト）',
+      zh: '简体中文（テスト）',
     },
     'zh-CN': {
       label: '语言',
@@ -63,25 +63,25 @@ export const siteConfig = {
   footer: {
     ja: {
       note: '日本酒と食の体験を届けるギフトボックスサービスサイト',
-      description: '地域の酒蔵、郷土料理、レシピ動画をひとつにつなぎ、開封後も続く食卓体験としてお届けします。',
+      description: '地域の酒蔵、郷土料理、レシピ動画をひとつにつなぎ、開封後も続く食卓体験として届けます。',
       service: 'サービス',
-      legal: '法務・お問い合わせ',
+      legal: '法務と案内',
       privacy: 'プライバシーポリシー',
       terms: '利用規約',
       contact: 'お問い合わせ',
-      socialLabel: '動画・SNS導線',
+      socialLabel: '動画とSNS',
       alcoholNotice: '20歳未満の方への酒類販売は行いません。',
     },
     'zh-CN': {
       note: '面向日本市场的内容型礼盒服务网站',
-      description: '把地域酒藏、地方料理和食谱视频连接起来，形成开箱后仍会继续的餐桌体验。',
+      description: '把地方酒藏、乡土料理和视频食谱串联起来，让开箱之后的餐桌体验继续发生。',
       service: '服务',
       legal: '法律与联系',
       privacy: '隐私政策',
       terms: '使用条款',
       contact: '联系我们',
       socialLabel: '视频与社媒入口',
-      alcoholNotice: '不向未满20岁用户销售酒类。',
+      alcoholNotice: '不向未满20岁的用户销售酒类。',
     },
   },
 } as const

@@ -36,6 +36,12 @@ npm install
 npm run dev
 ```
 
+## Mail and ops setup
+- `MAIL_DELIVERY_MODE=log` logs outgoing mail payloads to the server console in development.
+- `MAIL_DELIVERY_MODE=disabled` turns off mail delivery and will block newsletter confirmation completion.
+- `OPS_NOTIFICATION_EMAIL` is the destination for contact notification mail.
+- `OPS_ACCESS_TOKEN` enables the protected `/ops` operations screen.
+
 ## Notes
 - This starter intentionally avoids overbuilding payments or a full subscription commerce flow in MVP.
 - Membership is scoped as a lightweight account and content/lead capture foundation first.

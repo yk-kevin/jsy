@@ -6,6 +6,7 @@ import { LocaleProvider } from '@/components/locale-provider'
 import { siteConfig } from '@/lib/site'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   title: siteConfig.name,
   description: siteConfig.description,
   openGraph: {

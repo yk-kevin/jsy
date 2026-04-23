@@ -34,6 +34,27 @@ enum NewsletterConsentEventType {
   RESUBSCRIBED
 }
 
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum FeaturedNewsMode {
+  LATEST
+  MANUAL
+}
+
+enum VideoVisibility {
+  PUBLIC
+  UNLISTED_FUTURE_MEMBER
+}
+
+enum ThumbnailMode {
+  YOUTUBE_DEFAULT
+  CUSTOM_URL
+}
+
 model User {
   id                      String                 @id @default(cuid())
   email                   String                 @unique
@@ -48,6 +69,558 @@ model User {
   sessions                Session[]
   contactSubmissions      ContactSubmission[]
   newsletterSubscriptions NewsletterSubscriber[]
+}
+
+model News {
+  id            String             @id @default(cuid())
+  slug          String             @unique
+  titleJa       String
+  titleZhCn     String?
+  summaryJa     String
+  summaryZhCn   String?
+  bodyJa        String             @db.Text
+  bodyZhCn      String?            @db.Text
+  coverImageUrl String?
+  categoryJa    String?
+  categoryZhCn  String?
+  status        ContentStatus      @default(DRAFT)
+  publishedAt   DateTime?
+  sortOrder     Int                @default(0)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  homeEntries   HomeFeaturedNews[]
+
+  @@index([status, publishedAt])
+  @@index([sortOrder, updatedAt])
+}
+
+model Concept {
+  id              String         @id @default(cuid())
+  internalName    String
+  titleJa         String
+  titleZhCn       String?
+  subtitleJa      String?
+  subtitleZhCn    String?
+  bodyJa          String         @db.Text
+  bodyZhCn        String?        @db.Text
+  imageUrl        String?
+  bullet1Ja       String?
+  bullet1ZhCn     String?
+  bullet1BodyJa   String?        @db.Text
+  bullet1BodyZhCn String?        @db.Text
+  bullet2Ja       String?
+  bullet2ZhCn     String?
+  bullet2BodyJa   String?        @db.Text
+  bullet2BodyZhCn String?        @db.Text
+  bullet3Ja       String?
+  bullet3ZhCn     String?
+  bullet3BodyJa   String?        @db.Text
+  bullet3BodyZhCn String?        @db.Text
+  ctaLabelJa      String?
+  ctaLabelZhCn    String?
+  ctaLink         String?
+  status          ContentStatus  @default(DRAFT)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  homeSettings    HomeSettings[]
+
+  @@index([status, updatedAt])
+}
+
+model Box {
+  id                String               @id @default(cuid())
+  slug              String               @unique
+  titleJa           String
+  titleZhCn         String?
+  shortTitleJa      String?
+  shortTitleZhCn    String?
+  issueLabelJa      String?
+  issueLabelZhCn    String?
+  themeLabelJa      String?
+  themeLabelZhCn    String?
+  summaryJa         String
+  summaryZhCn       String?
+  descriptionJa     String               @db.Text
+  descriptionZhCn   String?              @db.Text
+  coverImageUrl     String?
+  heroImageUrl      String?
+  regionNameJa      String?
+  regionNameZhCn    String?
+  status            ContentStatus        @default(DRAFT)
+  availableFrom     DateTime?
+  availableTo       DateTime?
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+  homeOverride      BoxHomeOverride?
+  boxSakes          BoxSake[]
+  boxRecipes        BoxRecipe[]
+  boxVideos         BoxVideo[]
+  featuredInHome    HomeSettings[]       @relation("FeaturedBox")
+  recommendedInHome HomeRecommendedBox[]
+
+  @@index([status, availableFrom, availableTo])
+  @@index([updatedAt])
+}
+
+model BoxHomeOverride {
+  id                    String   @id @default(cuid())
+  boxId                 String   @unique
+  homeBadgeJa           String?
+  homeBadgeZhCn         String?
+  homeTitleJa           String?
+  homeTitleZhCn         String?
+  homeSubtitleJa        String?
+  homeSubtitleZhCn      String?
+  homeSummaryJa         String?  @db.Text
+  homeSummaryZhCn       String?  @db.Text
+  primaryCtaLabelJa     String?
+  primaryCtaLabelZhCn   String?
+  primaryCtaLink        String?
+  secondaryCtaLabelJa   String?
+  secondaryCtaLabelZhCn String?
+  secondaryCtaLink      String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  box                   Box      @relation(fields: [boxId], references: [id], onDelete: Cascade)
+}
+
+model Sake {
+  id               String        @id @default(cuid())
+  slug             String        @unique
+  nameJa           String
+  nameZhCn         String?
+  breweryNameJa    String?
+  breweryNameZhCn  String?
+  regionNameJa     String?
+  regionNameZhCn   String?
+  typeLabelJa      String?
+  typeLabelZhCn    String?
+  flavorNotesJa    String?       @db.Text
+  flavorNotesZhCn  String?       @db.Text
+  pairingNotesJa   String?       @db.Text
+  pairingNotesZhCn String?       @db.Text
+  descriptionJa    String        @db.Text
+  descriptionZhCn  String?       @db.Text
+  imageUrl         String?
+  status           ContentStatus @default(DRAFT)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  boxSakes         BoxSake[]
+
+  @@index([status, updatedAt])
+}
+
+model RecipeCard {
+  id              String        @id @default(cuid())
+  slug            String        @unique
+  titleJa         String
+  titleZhCn       String?
+  summaryJa       String
+  summaryZhCn     String?
+  descriptionJa   String        @db.Text
+  descriptionZhCn String?       @db.Text
+  coverImageUrl   String?
+  dishNameJa      String?
+  dishNameZhCn    String?
+  regionNameJa    String?
+  regionNameZhCn  String?
+  qrLabelJa       String?
+  qrLabelZhCn     String?
+  status          ContentStatus @default(DRAFT)
+  primaryVideoId  String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  primaryVideo    VideoContent? @relation("PrimaryRecipeVideo", fields: [primaryVideoId], references: [id], onDelete: SetNull)
+  boxRecipes      BoxRecipe[]
+
+  @@index([status, updatedAt])
+  @@index([primaryVideoId])
+}
+
+model VideoContent {
+  id                  String                  @id @default(cuid())
+  slug                String                  @unique
+  titleJa             String
+  titleZhCn           String?
+  summaryJa           String
+  summaryZhCn         String?
+  bodyJa              String                  @db.Text
+  bodyZhCn            String?                 @db.Text
+  youtubeUrl          String
+  youtubeVideoId      String
+  thumbnailMode       ThumbnailMode           @default(YOUTUBE_DEFAULT)
+  thumbnailUrl        String?
+  ctaLabelJa          String?
+  ctaLabelZhCn        String?
+  ctaHref             String?
+  pairingNotesJa      String?                 @db.Text
+  pairingNotesZhCn    String?                 @db.Text
+  storyThemeJa        String?
+  storyThemeZhCn      String?
+  qrGuidanceJa        String?
+  qrGuidanceZhCn      String?
+  visibility          VideoVisibility         @default(PUBLIC)
+  status              ContentStatus           @default(DRAFT)
+  isFeatured          Boolean                 @default(false)
+  sortOrder           Int                     @default(0)
+  publishedAt         DateTime?
+  createdAt           DateTime                @default(now())
+  updatedAt           DateTime                @updatedAt
+  boxVideos           BoxVideo[]
+  featuredInVideoPage VideoPageSettings?      @relation("VideoPageFeaturedVideo")
+  homeFeaturedIn      HomeSettings[]          @relation("FeaturedVideo")
+  playStats           VideoPlayStat?
+  primaryForRecipes   RecipeCard[]            @relation("PrimaryRecipeVideo")
+  secondaryFeaturedIn VideoPageFeaturedItem[]
+
+  @@index([status, visibility, publishedAt])
+  @@index([isFeatured, sortOrder])
+}
+
+model ServicePageContent {
+  id                    String        @id @default(cuid())
+  status                ContentStatus @default(DRAFT)
+  heroKickerJa          String
+  heroKickerZhCn        String?
+  heroTitleJa           String
+  heroTitleZhCn         String?
+  heroSubtitleJa        String?
+  heroSubtitleZhCn      String?
+  heroImageUrl          String?
+  shortIntroJa          String        @db.Text
+  shortIntroZhCn        String?       @db.Text
+  compositionTitleJa    String
+  compositionTitleZhCn  String?
+  compositionLeadJa     String?       @db.Text
+  compositionLeadZhCn   String?       @db.Text
+  compositionItems      Json
+  flowTitleJa           String
+  flowTitleZhCn         String?
+  flowLeadJa            String?       @db.Text
+  flowLeadZhCn          String?       @db.Text
+  flowSteps             Json
+  mechanismTitleJa      String
+  mechanismTitleZhCn    String?
+  mechanismLeadJa       String?       @db.Text
+  mechanismLeadZhCn     String?       @db.Text
+  mechanismItems        Json
+  ctaTitleJa            String?
+  ctaTitleZhCn          String?
+  ctaDescriptionJa      String?       @db.Text
+  ctaDescriptionZhCn    String?       @db.Text
+  primaryCtaLabelJa     String?
+  primaryCtaLabelZhCn   String?
+  primaryCtaHref        String?
+  secondaryCtaLabelJa   String?
+  secondaryCtaLabelZhCn String?
+  secondaryCtaHref      String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  @@index([status, updatedAt])
+}
+
+model ExperiencePageContent {
+  id                    String        @id @default(cuid())
+  status                ContentStatus @default(DRAFT)
+  heroKickerJa          String
+  heroKickerZhCn        String?
+  heroTitleJa           String
+  heroTitleZhCn         String?
+  heroSubtitleJa        String?
+  heroSubtitleZhCn      String?
+  heroImageUrl          String?
+  shortIntroJa          String        @db.Text
+  shortIntroZhCn        String?       @db.Text
+  unboxingTitleJa       String
+  unboxingTitleZhCn     String?
+  unboxingLeadJa        String?       @db.Text
+  unboxingLeadZhCn      String?       @db.Text
+  unboxingItems         Json
+  recipeCardTitleJa     String
+  recipeCardTitleZhCn   String?
+  recipeCardLeadJa      String?       @db.Text
+  recipeCardLeadZhCn    String?       @db.Text
+  recipeCardItems       Json
+  videoLinkTitleJa      String
+  videoLinkTitleZhCn    String?
+  videoLinkLeadJa       String?       @db.Text
+  videoLinkLeadZhCn     String?       @db.Text
+  videoLinkItems        Json
+  pairingTitleJa        String
+  pairingTitleZhCn      String?
+  pairingLeadJa         String?       @db.Text
+  pairingLeadZhCn       String?       @db.Text
+  pairingItems          Json
+  cultureTitleJa        String
+  cultureTitleZhCn      String?
+  cultureLeadJa         String?       @db.Text
+  cultureLeadZhCn       String?       @db.Text
+  cultureItems          Json
+  ctaTitleJa            String?
+  ctaTitleZhCn          String?
+  ctaDescriptionJa      String?       @db.Text
+  ctaDescriptionZhCn    String?       @db.Text
+  primaryCtaLabelJa     String?
+  primaryCtaLabelZhCn   String?
+  primaryCtaHref        String?
+  secondaryCtaLabelJa   String?
+  secondaryCtaLabelZhCn String?
+  secondaryCtaHref      String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  @@index([status, updatedAt])
+}
+
+model VideoPageSettings {
+  id                             String                  @id @default(cuid())
+  status                         ContentStatus           @default(DRAFT)
+  heroKickerJa                   String
+  heroKickerZhCn                 String?
+  heroTitleJa                    String
+  heroTitleZhCn                  String?
+  heroDescriptionJa              String                  @db.Text
+  heroDescriptionZhCn            String?                 @db.Text
+  featuredSectionTitleJa         String?
+  featuredSectionTitleZhCn       String?
+  featuredSectionDescriptionJa   String?                 @db.Text
+  featuredSectionDescriptionZhCn String?                 @db.Text
+  listSectionTitleJa             String?
+  listSectionTitleZhCn           String?
+  listSectionDescriptionJa       String?                 @db.Text
+  listSectionDescriptionZhCn     String?                 @db.Text
+  recipeSectionTitleJa           String?
+  recipeSectionTitleZhCn         String?
+  recipeSectionDescriptionJa     String?                 @db.Text
+  recipeSectionDescriptionZhCn   String?                 @db.Text
+  bottomPrimaryCtaLabelJa        String?
+  bottomPrimaryCtaLabelZhCn      String?
+  bottomPrimaryCtaHref           String?
+  bottomSecondaryCtaLabelJa      String?
+  bottomSecondaryCtaLabelZhCn    String?
+  bottomSecondaryCtaHref         String?
+  featuredVideoId                String?                 @unique
+  createdAt                      DateTime                @default(now())
+  updatedAt                      DateTime                @updatedAt
+  featuredVideo                  VideoContent?           @relation("VideoPageFeaturedVideo", fields: [featuredVideoId], references: [id], onDelete: SetNull)
+  featuredItems                  VideoPageFeaturedItem[]
+
+  @@index([status, updatedAt])
+}
+
+model VideoPageFeaturedItem {
+  id                  String            @id @default(cuid())
+  videoPageSettingsId String
+  videoId             String
+  sortOrder           Int               @default(0)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  videoPageSettings   VideoPageSettings @relation(fields: [videoPageSettingsId], references: [id], onDelete: Cascade)
+  video               VideoContent      @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([videoPageSettingsId, videoId])
+  @@index([videoPageSettingsId, sortOrder])
+  @@index([videoId])
+}
+
+model FaqPageContent {
+  id                         String        @id @default(cuid())
+  status                     ContentStatus @default(DRAFT)
+  heroKickerJa               String
+  heroKickerZhCn             String?
+  heroTitleJa                String
+  heroTitleZhCn              String?
+  heroDescriptionJa          String?       @db.Text
+  heroDescriptionZhCn        String?       @db.Text
+  categoryNavTitleJa         String?
+  categoryNavTitleZhCn       String?
+  listTitleJa                String?
+  listTitleZhCn              String?
+  listDescriptionJa          String?       @db.Text
+  listDescriptionZhCn        String?       @db.Text
+  homeSectionKickerJa        String?
+  homeSectionKickerZhCn      String?
+  homeSectionTitleJa         String?
+  homeSectionTitleZhCn       String?
+  homeSectionDescriptionJa   String?       @db.Text
+  homeSectionDescriptionZhCn String?       @db.Text
+  createdAt                  DateTime      @default(now())
+  updatedAt                  DateTime      @updatedAt
+
+  @@index([status, updatedAt])
+}
+
+model FaqItem {
+  id           String        @id @default(cuid())
+  questionJa   String
+  questionZhCn String?
+  answerJa     String        @db.Text
+  answerZhCn   String?       @db.Text
+  category     String
+  status       ContentStatus @default(DRAFT)
+  sortOrder    Int           @default(0)
+  featured     Boolean       @default(false)
+  showOnHome   Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([status, sortOrder, updatedAt])
+  @@index([category, status, sortOrder])
+  @@index([showOnHome, featured, status])
+}
+
+model VideoPlayStat {
+  id           String       @id @default(cuid())
+  videoId      String       @unique
+  playCount    Int          @default(0)
+  lastPlayedAt DateTime?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  video        VideoContent @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@index([lastPlayedAt])
+}
+
+model BoxSake {
+  id        String   @id @default(cuid())
+  boxId     String
+  sakeId    String
+  isPrimary Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  box       Box      @relation(fields: [boxId], references: [id], onDelete: Cascade)
+  sake      Sake     @relation(fields: [sakeId], references: [id], onDelete: Cascade)
+
+  @@unique([boxId, sakeId])
+  @@index([boxId, sortOrder])
+  @@index([sakeId])
+}
+
+model BoxRecipe {
+  id        String     @id @default(cuid())
+  boxId     String
+  recipeId  String
+  sortOrder Int        @default(0)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  box       Box        @relation(fields: [boxId], references: [id], onDelete: Cascade)
+  recipe    RecipeCard @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@unique([boxId, recipeId])
+  @@index([boxId, sortOrder])
+  @@index([recipeId])
+}
+
+model BoxVideo {
+  id        String       @id @default(cuid())
+  boxId     String
+  videoId   String
+  isPrimary Boolean      @default(false)
+  sortOrder Int          @default(0)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  box       Box          @relation(fields: [boxId], references: [id], onDelete: Cascade)
+  video     VideoContent @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([boxId, videoId])
+  @@index([boxId, sortOrder])
+  @@index([videoId])
+}
+
+model HomeSettings {
+  id                           String               @id @default(cuid())
+  heroKickerJa                 String
+  heroKickerZhCn               String?
+  heroTitleJa                  String
+  heroTitleZhCn                String?
+  heroDescriptionJa            String               @db.Text
+  heroDescriptionZhCn          String?              @db.Text
+  heroPrimaryCtaLabelJa        String
+  heroPrimaryCtaLabelZhCn      String?
+  heroPrimaryCtaHref           String
+  heroSecondaryCtaLabelJa      String
+  heroSecondaryCtaLabelZhCn    String?
+  heroSecondaryCtaHref         String
+  heroNoticeJa                 String
+  heroNoticeZhCn               String?
+  heroStat1ValueJa             String?
+  heroStat1ValueZhCn           String?
+  heroStat1LabelJa             String?
+  heroStat1LabelZhCn           String?
+  heroStat2ValueJa             String?
+  heroStat2ValueZhCn           String?
+  heroStat2LabelJa             String?
+  heroStat2LabelZhCn           String?
+  heroStat3ValueJa             String?
+  heroStat3ValueZhCn           String?
+  heroStat3LabelJa             String?
+  heroStat3LabelZhCn           String?
+  featuredVideoKickerJa        String?
+  featuredVideoKickerZhCn      String?
+  featuredVideoTitleJa         String?
+  featuredVideoTitleZhCn       String?
+  featuredVideoDescriptionJa   String?              @db.Text
+  featuredVideoDescriptionZhCn String?              @db.Text
+  featuredVideoCtaLabelJa      String?
+  featuredVideoCtaLabelZhCn    String?
+  featuredVideoCtaHref         String?
+  finalCtaKickerJa             String?
+  finalCtaKickerZhCn           String?
+  finalCtaTitleJa              String?
+  finalCtaTitleZhCn            String?
+  finalCtaDescriptionJa        String?              @db.Text
+  finalCtaDescriptionZhCn      String?              @db.Text
+  finalPrimaryCtaLabelJa       String?
+  finalPrimaryCtaLabelZhCn     String?
+  finalPrimaryCtaHref          String?
+  finalSecondaryCtaLabelJa     String?
+  finalSecondaryCtaLabelZhCn   String?
+  finalSecondaryCtaHref        String?
+  featuredNewsMode             FeaturedNewsMode     @default(LATEST)
+  activeConceptId              String?
+  featuredBoxId                String?
+  featuredVideoId              String?
+  createdAt                    DateTime             @default(now())
+  updatedAt                    DateTime             @updatedAt
+  activeConcept                Concept?             @relation(fields: [activeConceptId], references: [id], onDelete: SetNull)
+  featuredBox                  Box?                 @relation("FeaturedBox", fields: [featuredBoxId], references: [id], onDelete: SetNull)
+  featuredVideo                VideoContent?        @relation("FeaturedVideo", fields: [featuredVideoId], references: [id], onDelete: SetNull)
+  featuredNews                 HomeFeaturedNews[]
+  recommendedBoxes             HomeRecommendedBox[]
+
+  @@index([activeConceptId])
+  @@index([featuredBoxId])
+  @@index([featuredVideoId])
+}
+
+model HomeFeaturedNews {
+  id             String       @id @default(cuid())
+  homeSettingsId String
+  newsId         String
+  sortOrder      Int          @default(0)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  homeSettings   HomeSettings @relation(fields: [homeSettingsId], references: [id], onDelete: Cascade)
+  news           News         @relation(fields: [newsId], references: [id], onDelete: Cascade)
+
+  @@unique([homeSettingsId, newsId])
+  @@index([homeSettingsId, sortOrder])
+}
+
+model HomeRecommendedBox {
+  id             String       @id @default(cuid())
+  homeSettingsId String
+  boxId          String
+  sortOrder      Int          @default(0)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  homeSettings   HomeSettings @relation(fields: [homeSettingsId], references: [id], onDelete: Cascade)
+  box            Box          @relation(fields: [boxId], references: [id], onDelete: Cascade)
+
+  @@unique([homeSettingsId, boxId])
+  @@index([homeSettingsId, sortOrder])
 }
 
 model ContactSubmission {
@@ -79,29 +652,29 @@ model ContactSubmission {
 }
 
 model NewsletterSubscriber {
-  id                   String                     @id @default(cuid())
-  userId               String?
-  email                String                     @unique
-  status               NewsletterSubscriberStatus @default(PENDING_CONFIRMATION)
-  consentVersion       String?
-  consentedAt          DateTime?
-  confirmedAt          DateTime?
-  unsubscribedAt       DateTime?
-  source               String?
-  sourcePage           String?
-  locale               String?
-  providerKey          String?
-  providerSubscriberId String?
-  providerSyncStatus   ExternalSyncStatus         @default(NOT_SYNCED)
+  id                    String                        @id @default(cuid())
+  userId                String?
+  email                 String                        @unique
+  status                NewsletterSubscriberStatus    @default(PENDING_CONFIRMATION)
+  consentVersion        String?
+  consentedAt           DateTime?
+  confirmedAt           DateTime?
+  unsubscribedAt        DateTime?
+  source                String?
+  sourcePage            String?
+  locale                String?
+  providerKey           String?
+  providerSubscriberId  String?
+  providerSyncStatus    ExternalSyncStatus            @default(NOT_SYNCED)
   providerLastAttemptAt DateTime?
-  providerSyncedAt     DateTime?
-  providerErrorCode    String?
-  providerErrorMessage String?
-  createdAt            DateTime                   @default(now())
-  updatedAt            DateTime                   @updatedAt
-  user                 User?                      @relation(fields: [userId], references: [id], onDelete: SetNull)
-  confirmationTokens   NewsletterConfirmationToken[]
-  consentEvents        NewsletterConsentEvent[]
+  providerSyncedAt      DateTime?
+  providerErrorCode     String?
+  providerErrorMessage  String?
+  createdAt             DateTime                      @default(now())
+  updatedAt             DateTime                      @updatedAt
+  user                  User?                         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  confirmationTokens    NewsletterConfirmationToken[]
+  consentEvents         NewsletterConsentEvent[]
 
   @@index([userId, createdAt])
   @@index([status, createdAt])
@@ -110,15 +683,15 @@ model NewsletterSubscriber {
 }
 
 model NewsletterConfirmationToken {
-  id                String               @id @default(cuid())
-  subscriberId      String
-  tokenHash         String               @unique
-  expiresAt         DateTime
-  consumedAt        DateTime?
+  id                 String               @id @default(cuid())
+  subscriberId       String
+  tokenHash          String               @unique
+  expiresAt          DateTime
+  consumedAt         DateTime?
   requestedIpAddress String?
   requestedUserAgent String?
-  createdAt         DateTime             @default(now())
-  subscriber        NewsletterSubscriber @relation(fields: [subscriberId], references: [id], onDelete: Cascade)
+  createdAt          DateTime             @default(now())
+  subscriber         NewsletterSubscriber @relation(fields: [subscriberId], references: [id], onDelete: Cascade)
 
   @@index([subscriberId, expiresAt])
   @@index([expiresAt])
@@ -142,16 +715,16 @@ model NewsletterConsentEvent {
 }
 
 model Session {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   userId         String
-  tokenHash      String   @unique
+  tokenHash      String    @unique
   expiresAt      DateTime
   lastAccessedAt DateTime?
   revokedAt      DateTime?
   ipAddress      String?
   userAgent      String?
-  createdAt      DateTime @default(now())
-  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt      DateTime  @default(now())
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, expiresAt])
   @@index([expiresAt])

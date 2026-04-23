@@ -2,12 +2,13 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { normalizeEmail } from '@/lib/server/email'
+import { sendContactNotificationEmail } from '@/lib/server/notifications'
 import { getCurrentUser } from '@/lib/server/session'
 
 const schema = z.object({
   name: z.string().trim().min(1, 'お名前を入力してください。').max(80, 'お名前は80文字以内で入力してください。'),
   email: z.string().trim().email('メールアドレスの形式を確認してください。'),
-  category: z.string().trim().min(1, 'お問い合わせ区分を選択してください。').max(80, 'お問い合わせ区分が長すぎます。'),
+  category: z.string().trim().min(1, 'お問い合わせ種別を選択してください。').max(80, 'お問い合わせ種別が長すぎます。'),
   message: z
     .string()
     .trim()
@@ -80,14 +81,31 @@ export async function POST(request: Request) {
       select: {
         id: true,
         createdAt: true,
+        name: true,
+        email: true,
+        category: true,
+        company: true,
+        phone: true,
+        message: true,
+        sourcePage: true,
+        locale: true,
       },
     })
+
+    try {
+      await sendContactNotificationEmail(submission)
+    } catch (error) {
+      console.error('contact_notification_failed', error)
+    }
 
     return NextResponse.json({
       ok: true,
       code: 'CONTACT_SUBMITTED',
       message: 'お問い合わせを受け付けました。通常2営業日以内を目安にご連絡いたします。',
-      submission,
+      submission: {
+        id: submission.id,
+        createdAt: submission.createdAt,
+      },
     })
   } catch {
     return NextResponse.json(
