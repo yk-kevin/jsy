@@ -10,11 +10,15 @@ export function parseCmsLocale(value: string | null | undefined): CmsLocale {
 }
 
 export function pickLocalizedText(locale: CmsLocale, ja: string | null | undefined, zhCn: string | null | undefined) {
+  if (ja && ja.trim().length > 0) {
+    return ja
+  }
+
   if (locale === 'zh-CN' && zhCn && zhCn.trim().length > 0) {
     return zhCn
   }
 
-  return ja ?? ''
+  return zhCn ?? ''
 }
 
 export function pickLocalizedNullableText(locale: CmsLocale, ja: string | null | undefined, zhCn: string | null | undefined) {

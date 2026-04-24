@@ -141,20 +141,18 @@ export default async function OpsPage() {
           <div className="space-y-2">
             <p className="eyebrow">CMS</p>
             <h2 className="text-2xl font-semibold text-stone-950">コンテンツ運用</h2>
-            <p className="text-sm leading-7 text-stone-600">
-              ホーム、礼盒、食譜カード、動画、ニュースなど、前台に出る内容をこの入口から更新できます。
-            </p>
+            <p className="text-sm leading-7 text-stone-600">ホーム、ギフトボックス、レシピカード、動画、ニュースなど、公開表示に出る内容をこの入口から更新できます。</p>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <Link href="/ops/content/home-settings" className="surface-card space-y-2 transition hover:border-stone-400">
               <p className="eyebrow">Home</p>
               <h3 className="text-lg font-semibold text-stone-950">Home Settings</h3>
-              <p className="text-sm leading-7 text-stone-600">首頁の主役礼盒、Concept、動画導線、ニュースを更新します。</p>
+              <p className="text-sm leading-7 text-stone-600">ホームの主役ボックス、コンセプト、動画導線、ニュースを更新します。</p>
             </Link>
             <Link href="/ops/content/boxes" className="surface-card space-y-2 transition hover:border-stone-400">
               <p className="eyebrow">Box</p>
               <h3 className="text-lg font-semibold text-stone-950">Boxes</h3>
-              <p className="text-sm leading-7 text-stone-600">礼盒と関連する酒・食譜・動画をひとまとめで編集します。</p>
+              <p className="text-sm leading-7 text-stone-600">ギフトボックスと関連する酒・レシピ・動画をひとまとめで編集します。</p>
             </Link>
             <Link href="/ops/content/videos" className="surface-card space-y-2 transition hover:border-stone-400">
               <p className="eyebrow">Video</p>

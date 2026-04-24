@@ -62,23 +62,24 @@ const loginCopy: Record<'ja' | 'zh-CN', LoginCopy> = {
     mypageCta: 'マイページを見る',
   },
   'zh-CN': {
-    title: '登录',
-    description: '使用已注册的邮箱和密码登录。第一阶段先打通到 My Page 的最小链路。',
+    title: 'ログイン',
+    description:
+      '登録済みのメールアドレスとパスワードでログインできます。第一版では、マイページへ進むための基本導線を整えています。',
     labels: {
-      email: '邮箱地址',
-      password: '密码',
+      email: 'メールアドレス',
+      password: 'パスワード',
     },
     placeholders: {
       email: 'sample@example.com',
-      password: '请输入密码',
+      password: 'パスワードを入力してください',
     },
-    submitIdle: '登录',
-    submitPending: '登录中...',
-    successMessage: '登录成功，可以前往 My Page。',
-    errorMessage: '登录失败，请检查邮箱或密码。',
-    unavailableMessage: '登录 API 暂时无法连接，请稍后再试。',
-    registerCta: '前往注册',
-    mypageCta: '查看 My Page',
+    submitIdle: 'ログインする',
+    submitPending: 'ログイン中です...',
+    successMessage: 'ログインしました。マイページへ進めます。',
+    errorMessage: 'ログインに失敗しました。メールアドレスまたはパスワードをご確認ください。',
+    unavailableMessage: 'ログインAPIに接続できませんでした。時間をおいてもう一度お試しください。',
+    registerCta: '会員登録ページへ',
+    mypageCta: 'マイページを見る',
   },
 }
 

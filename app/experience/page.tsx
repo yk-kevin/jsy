@@ -14,10 +14,10 @@ const fallbackCopy = {
     journeyFallback: '体験の流れ',
   },
   'zh-CN': {
-    loading: '正在读取体验页面内容...',
-    empty: '当前还没有可展示的体验页面。',
-    recipeCardAlt: '食谱卡',
-    journeyFallback: '体验流程',
+    loading: '体験ページを読み込んでいます...',
+    empty: '公開中の体験ページがありません。',
+    recipeCardAlt: 'レシピカード',
+    journeyFallback: '体験の流れ',
   },
 } as const
 

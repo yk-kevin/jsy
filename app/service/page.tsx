@@ -12,8 +12,8 @@ const fallbackCopy = {
     empty: '公開中のサービスページがありません。',
   },
   'zh-CN': {
-    loading: '正在读取服务页面内容...',
-    empty: '当前还没有可展示的服务页面。',
+    loading: 'サービス内容を読み込んでいます...',
+    empty: '公開中のサービスページがありません。',
   },
 } as const
 

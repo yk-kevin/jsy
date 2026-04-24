@@ -69,7 +69,6 @@ function RelationEditor({
   supportsPrimary?: boolean
 }) {
   const [selectedId, setSelectedId] = useState(options[0]?.id ?? '')
-
   const selectedMap = useMemo(() => new Set(value.map((item) => item.id)), [value])
 
   function addItem() {
@@ -112,11 +111,13 @@ function RelationEditor({
   }
 
   function removeItem(index: number) {
-    const next = value.filter((_, itemIndex) => itemIndex !== index).map((item, itemIndex) => ({
-      ...item,
-      sortOrder: itemIndex + 1,
-      isPrimary: supportsPrimary ? item.isPrimary && itemIndex === 0 : item.isPrimary,
-    }))
+    const next = value
+      .filter((_, itemIndex) => itemIndex !== index)
+      .map((item, itemIndex) => ({
+        ...item,
+        sortOrder: itemIndex + 1,
+        isPrimary: supportsPrimary ? item.isPrimary && itemIndex === 0 : item.isPrimary,
+      }))
 
     if (supportsPrimary && next.length > 0 && !next.some((item) => item.isPrimary)) {
       next[0] = {
@@ -273,7 +274,7 @@ export function OpsBoxEditor({
   }
 
   async function handleArchive() {
-    if (!confirm('この礼盒をアーカイブしますか。')) {
+    if (!confirm('このギフトボックスをアーカイブしますか。')) {
       return
     }
 
@@ -310,7 +311,8 @@ export function OpsBoxEditor({
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="space-y-2">
           <p className="eyebrow">Boxes</p>
-          <h2 className="text-2xl font-semibold text-stone-950">{isEdit ? '礼盒を編集' : '礼盒を新規作成'}</h2>
+          <h2 className="text-2xl font-semibold text-stone-950">{isEdit ? 'ギフトボックスを編集' : 'ギフトボックスを新規作成'}</h2>
+          <p className="text-sm leading-7 text-stone-600">公開表示は日本語を基準とし、zh-CN の内部テスト用データはこの画面では編集しません。</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={() => router.push(backHref)} className="cta-secondary">
@@ -339,16 +341,11 @@ export function OpsBoxEditor({
                 ))}
               </select>
             </label>
-            <LocalizedField label="タイトル（ja）" value={form.titleJa} onChange={(value) => setForm((current) => ({ ...current, titleJa: value }))} />
-            <LocalizedField label="タイトル（zh-CN）" value={form.titleZhCn} onChange={(value) => setForm((current) => ({ ...current, titleZhCn: value }))} />
-            <LocalizedField label="短いタイトル（ja）" value={form.shortTitleJa} onChange={(value) => setForm((current) => ({ ...current, shortTitleJa: value }))} />
-            <LocalizedField label="短いタイトル（zh-CN）" value={form.shortTitleZhCn} onChange={(value) => setForm((current) => ({ ...current, shortTitleZhCn: value }))} />
-            <LocalizedField label="Issue ラベル（ja）" value={form.issueLabelJa} onChange={(value) => setForm((current) => ({ ...current, issueLabelJa: value }))} />
-            <LocalizedField label="Issue ラベル（zh-CN）" value={form.issueLabelZhCn} onChange={(value) => setForm((current) => ({ ...current, issueLabelZhCn: value }))} />
-            <LocalizedField label="テーマ（ja）" value={form.themeLabelJa} onChange={(value) => setForm((current) => ({ ...current, themeLabelJa: value }))} />
-            <LocalizedField label="テーマ（zh-CN）" value={form.themeLabelZhCn} onChange={(value) => setForm((current) => ({ ...current, themeLabelZhCn: value }))} />
-            <LocalizedField label="地域（ja）" value={form.regionNameJa} onChange={(value) => setForm((current) => ({ ...current, regionNameJa: value }))} />
-            <LocalizedField label="地域（zh-CN）" value={form.regionNameZhCn} onChange={(value) => setForm((current) => ({ ...current, regionNameZhCn: value }))} />
+            <LocalizedField label="タイトル" value={form.titleJa} onChange={(value) => setForm((current) => ({ ...current, titleJa: value }))} />
+            <LocalizedField label="短いタイトル" value={form.shortTitleJa} onChange={(value) => setForm((current) => ({ ...current, shortTitleJa: value }))} />
+            <LocalizedField label="号ラベル" value={form.issueLabelJa} onChange={(value) => setForm((current) => ({ ...current, issueLabelJa: value }))} />
+            <LocalizedField label="テーマ" value={form.themeLabelJa} onChange={(value) => setForm((current) => ({ ...current, themeLabelJa: value }))} />
+            <LocalizedField label="地域" value={form.regionNameJa} onChange={(value) => setForm((current) => ({ ...current, regionNameJa: value }))} />
             <label className="space-y-2 text-sm text-stone-700">
               <span>公開開始</span>
               <input
@@ -371,36 +368,28 @@ export function OpsBoxEditor({
             <LocalizedField label="ヒーロー画像 URL" value={form.heroImageUrl} onChange={(value) => setForm((current) => ({ ...current, heroImageUrl: value }))} />
           </div>
           <div className="grid gap-4 md:grid-cols-2">
-            <LocalizedField label="概要（ja）" value={form.summaryJa} onChange={(value) => setForm((current) => ({ ...current, summaryJa: value }))} textarea />
-            <LocalizedField label="概要（zh-CN）" value={form.summaryZhCn} onChange={(value) => setForm((current) => ({ ...current, summaryZhCn: value }))} textarea />
-            <LocalizedField label="説明（ja）" value={form.descriptionJa} onChange={(value) => setForm((current) => ({ ...current, descriptionJa: value }))} textarea />
-            <LocalizedField label="説明（zh-CN）" value={form.descriptionZhCn} onChange={(value) => setForm((current) => ({ ...current, descriptionZhCn: value }))} textarea />
+            <LocalizedField label="概要" value={form.summaryJa} onChange={(value) => setForm((current) => ({ ...current, summaryJa: value }))} textarea />
+            <LocalizedField label="説明" value={form.descriptionJa} onChange={(value) => setForm((current) => ({ ...current, descriptionJa: value }))} textarea />
           </div>
         </section>
 
         <section className="space-y-4 rounded-[1.5rem] border border-line bg-white/80 p-5">
-          <h3 className="text-lg font-semibold text-stone-950">首頁表示</h3>
+          <h3 className="text-lg font-semibold text-stone-950">ホーム表示</h3>
           <div className="grid gap-4 md:grid-cols-2">
-            <LocalizedField label="Badge（ja）" value={form.homeBadgeJa} onChange={(value) => setForm((current) => ({ ...current, homeBadgeJa: value }))} />
-            <LocalizedField label="Badge（zh-CN）" value={form.homeBadgeZhCn} onChange={(value) => setForm((current) => ({ ...current, homeBadgeZhCn: value }))} />
-            <LocalizedField label="タイトル（ja）" value={form.homeTitleJa} onChange={(value) => setForm((current) => ({ ...current, homeTitleJa: value }))} />
-            <LocalizedField label="タイトル（zh-CN）" value={form.homeTitleZhCn} onChange={(value) => setForm((current) => ({ ...current, homeTitleZhCn: value }))} />
-            <LocalizedField label="副題（ja）" value={form.homeSubtitleJa} onChange={(value) => setForm((current) => ({ ...current, homeSubtitleJa: value }))} />
-            <LocalizedField label="副題（zh-CN）" value={form.homeSubtitleZhCn} onChange={(value) => setForm((current) => ({ ...current, homeSubtitleZhCn: value }))} />
-            <LocalizedField label="概要（ja）" value={form.homeSummaryJa} onChange={(value) => setForm((current) => ({ ...current, homeSummaryJa: value }))} textarea />
-            <LocalizedField label="概要（zh-CN）" value={form.homeSummaryZhCn} onChange={(value) => setForm((current) => ({ ...current, homeSummaryZhCn: value }))} textarea />
-            <LocalizedField label="主 CTA（ja）" value={form.primaryCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, primaryCtaLabelJa: value }))} />
-            <LocalizedField label="主 CTA（zh-CN）" value={form.primaryCtaLabelZhCn} onChange={(value) => setForm((current) => ({ ...current, primaryCtaLabelZhCn: value }))} />
+            <LocalizedField label="バッジ" value={form.homeBadgeJa} onChange={(value) => setForm((current) => ({ ...current, homeBadgeJa: value }))} />
+            <LocalizedField label="タイトル" value={form.homeTitleJa} onChange={(value) => setForm((current) => ({ ...current, homeTitleJa: value }))} />
+            <LocalizedField label="副題" value={form.homeSubtitleJa} onChange={(value) => setForm((current) => ({ ...current, homeSubtitleJa: value }))} />
+            <LocalizedField label="概要" value={form.homeSummaryJa} onChange={(value) => setForm((current) => ({ ...current, homeSummaryJa: value }))} textarea />
+            <LocalizedField label="主 CTA" value={form.primaryCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, primaryCtaLabelJa: value }))} />
             <LocalizedField label="主 CTA リンク" value={form.primaryCtaLink} onChange={(value) => setForm((current) => ({ ...current, primaryCtaLink: value }))} />
-            <LocalizedField label="副 CTA（ja）" value={form.secondaryCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, secondaryCtaLabelJa: value }))} />
-            <LocalizedField label="副 CTA（zh-CN）" value={form.secondaryCtaLabelZhCn} onChange={(value) => setForm((current) => ({ ...current, secondaryCtaLabelZhCn: value }))} />
+            <LocalizedField label="副 CTA" value={form.secondaryCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, secondaryCtaLabelJa: value }))} />
             <LocalizedField label="副 CTA リンク" value={form.secondaryCtaLink} onChange={(value) => setForm((current) => ({ ...current, secondaryCtaLink: value }))} />
           </div>
         </section>
 
-        <RelationEditor title="関連酒" options={options.sakes} value={form.sakeLinks} onChange={(value) => setForm((current) => ({ ...current, sakeLinks: value }))} supportsPrimary />
-        <RelationEditor title="関連食譜カード" options={options.recipes} value={form.recipeLinks} onChange={(value) => setForm((current) => ({ ...current, recipeLinks: value }))} />
-        <RelationEditor title="関連動画" options={options.videos} value={form.videoLinks} onChange={(value) => setForm((current) => ({ ...current, videoLinks: value }))} supportsPrimary />
+        <RelationEditor title="関連する日本酒" options={options.sakes} value={form.sakeLinks} onChange={(value) => setForm((current) => ({ ...current, sakeLinks: value }))} supportsPrimary />
+        <RelationEditor title="関連するレシピカード" options={options.recipes} value={form.recipeLinks} onChange={(value) => setForm((current) => ({ ...current, recipeLinks: value }))} />
+        <RelationEditor title="関連する動画" options={options.videos} value={form.videoLinks} onChange={(value) => setForm((current) => ({ ...current, videoLinks: value }))} supportsPrimary />
 
         {status ? (
           <div

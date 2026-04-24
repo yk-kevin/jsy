@@ -14,11 +14,11 @@ const uiCopy = {
     listTitle: '質問一覧',
   },
   'zh-CN': {
-    loading: '正在读取 FAQ...',
-    empty: '当前还没有公开的 FAQ。',
-    category: '分类',
-    all: '全部',
-    listTitle: '问题一览',
+    loading: 'FAQを読み込んでいます...',
+    empty: '公開中のFAQがありません。',
+    category: 'カテゴリ',
+    all: 'すべて',
+    listTitle: '質問一覧',
   },
 } as const
 

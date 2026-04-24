@@ -188,39 +188,28 @@ export function OpsHomeSettingsEditor({
     <section className="soft-panel space-y-6">
       <div className="space-y-2">
         <p className="eyebrow">Home Settings</p>
-        <h2 className="text-2xl font-semibold text-stone-950">首頁の主役コンテンツを管理します。</h2>
+        <h2 className="text-2xl font-semibold text-stone-950">ホームの主役コンテンツを管理します。</h2>
+        <p className="text-sm leading-7 text-stone-600">公開表示は日本語を基準とし、zh-CN の内部テスト用データはこの画面では編集しません。</p>
       </div>
 
       <form className="space-y-6" onSubmit={handleSubmit}>
         <section className="space-y-4 rounded-[1.5rem] border border-line bg-white/80 p-5">
           <h3 className="text-lg font-semibold text-stone-950">Hero</h3>
           <div className="grid gap-4 md:grid-cols-2">
-            <TextInput label="Kicker（ja）" value={form.heroKickerJa} onChange={(value) => setForm((current) => ({ ...current, heroKickerJa: value }))} />
-            <TextInput label="Kicker（zh-CN）" value={form.heroKickerZhCn} onChange={(value) => setForm((current) => ({ ...current, heroKickerZhCn: value }))} />
-            <TextInput label="Title（ja）" value={form.heroTitleJa} onChange={(value) => setForm((current) => ({ ...current, heroTitleJa: value }))} />
-            <TextInput label="Title（zh-CN）" value={form.heroTitleZhCn} onChange={(value) => setForm((current) => ({ ...current, heroTitleZhCn: value }))} />
-            <TextInput label="Description（ja）" value={form.heroDescriptionJa} onChange={(value) => setForm((current) => ({ ...current, heroDescriptionJa: value }))} textarea />
-            <TextInput label="Description（zh-CN）" value={form.heroDescriptionZhCn} onChange={(value) => setForm((current) => ({ ...current, heroDescriptionZhCn: value }))} textarea />
-            <TextInput label="Primary CTA（ja）" value={form.heroPrimaryCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, heroPrimaryCtaLabelJa: value }))} />
-            <TextInput label="Primary CTA（zh-CN）" value={form.heroPrimaryCtaLabelZhCn} onChange={(value) => setForm((current) => ({ ...current, heroPrimaryCtaLabelZhCn: value }))} />
-            <TextInput label="Primary CTA Link" value={form.heroPrimaryCtaHref} onChange={(value) => setForm((current) => ({ ...current, heroPrimaryCtaHref: value }))} />
-            <TextInput label="Secondary CTA（ja）" value={form.heroSecondaryCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, heroSecondaryCtaLabelJa: value }))} />
-            <TextInput label="Secondary CTA（zh-CN）" value={form.heroSecondaryCtaLabelZhCn} onChange={(value) => setForm((current) => ({ ...current, heroSecondaryCtaLabelZhCn: value }))} />
-            <TextInput label="Secondary CTA Link" value={form.heroSecondaryCtaHref} onChange={(value) => setForm((current) => ({ ...current, heroSecondaryCtaHref: value }))} />
-            <TextInput label="Notice（ja）" value={form.heroNoticeJa} onChange={(value) => setForm((current) => ({ ...current, heroNoticeJa: value }))} />
-            <TextInput label="Notice（zh-CN）" value={form.heroNoticeZhCn} onChange={(value) => setForm((current) => ({ ...current, heroNoticeZhCn: value }))} />
-            <TextInput label="Stat1 Value（ja）" value={form.heroStat1ValueJa} onChange={(value) => setForm((current) => ({ ...current, heroStat1ValueJa: value }))} />
-            <TextInput label="Stat1 Value（zh-CN）" value={form.heroStat1ValueZhCn} onChange={(value) => setForm((current) => ({ ...current, heroStat1ValueZhCn: value }))} />
-            <TextInput label="Stat1 Label（ja）" value={form.heroStat1LabelJa} onChange={(value) => setForm((current) => ({ ...current, heroStat1LabelJa: value }))} />
-            <TextInput label="Stat1 Label（zh-CN）" value={form.heroStat1LabelZhCn} onChange={(value) => setForm((current) => ({ ...current, heroStat1LabelZhCn: value }))} />
-            <TextInput label="Stat2 Value（ja）" value={form.heroStat2ValueJa} onChange={(value) => setForm((current) => ({ ...current, heroStat2ValueJa: value }))} />
-            <TextInput label="Stat2 Value（zh-CN）" value={form.heroStat2ValueZhCn} onChange={(value) => setForm((current) => ({ ...current, heroStat2ValueZhCn: value }))} />
-            <TextInput label="Stat2 Label（ja）" value={form.heroStat2LabelJa} onChange={(value) => setForm((current) => ({ ...current, heroStat2LabelJa: value }))} />
-            <TextInput label="Stat2 Label（zh-CN）" value={form.heroStat2LabelZhCn} onChange={(value) => setForm((current) => ({ ...current, heroStat2LabelZhCn: value }))} />
-            <TextInput label="Stat3 Value（ja）" value={form.heroStat3ValueJa} onChange={(value) => setForm((current) => ({ ...current, heroStat3ValueJa: value }))} />
-            <TextInput label="Stat3 Value（zh-CN）" value={form.heroStat3ValueZhCn} onChange={(value) => setForm((current) => ({ ...current, heroStat3ValueZhCn: value }))} />
-            <TextInput label="Stat3 Label（ja）" value={form.heroStat3LabelJa} onChange={(value) => setForm((current) => ({ ...current, heroStat3LabelJa: value }))} />
-            <TextInput label="Stat3 Label（zh-CN）" value={form.heroStat3LabelZhCn} onChange={(value) => setForm((current) => ({ ...current, heroStat3LabelZhCn: value }))} />
+            <TextInput label="キッカー" value={form.heroKickerJa} onChange={(value) => setForm((current) => ({ ...current, heroKickerJa: value }))} />
+            <TextInput label="タイトル" value={form.heroTitleJa} onChange={(value) => setForm((current) => ({ ...current, heroTitleJa: value }))} />
+            <TextInput label="説明" value={form.heroDescriptionJa} onChange={(value) => setForm((current) => ({ ...current, heroDescriptionJa: value }))} textarea />
+            <TextInput label="主 CTA" value={form.heroPrimaryCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, heroPrimaryCtaLabelJa: value }))} />
+            <TextInput label="主 CTA リンク" value={form.heroPrimaryCtaHref} onChange={(value) => setForm((current) => ({ ...current, heroPrimaryCtaHref: value }))} />
+            <TextInput label="副 CTA" value={form.heroSecondaryCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, heroSecondaryCtaLabelJa: value }))} />
+            <TextInput label="副 CTA リンク" value={form.heroSecondaryCtaHref} onChange={(value) => setForm((current) => ({ ...current, heroSecondaryCtaHref: value }))} />
+            <TextInput label="注意書き" value={form.heroNoticeJa} onChange={(value) => setForm((current) => ({ ...current, heroNoticeJa: value }))} />
+            <TextInput label="指標 1 の値" value={form.heroStat1ValueJa} onChange={(value) => setForm((current) => ({ ...current, heroStat1ValueJa: value }))} />
+            <TextInput label="指標 1 のラベル" value={form.heroStat1LabelJa} onChange={(value) => setForm((current) => ({ ...current, heroStat1LabelJa: value }))} />
+            <TextInput label="指標 2 の値" value={form.heroStat2ValueJa} onChange={(value) => setForm((current) => ({ ...current, heroStat2ValueJa: value }))} />
+            <TextInput label="指標 2 のラベル" value={form.heroStat2LabelJa} onChange={(value) => setForm((current) => ({ ...current, heroStat2LabelJa: value }))} />
+            <TextInput label="指標 3 の値" value={form.heroStat3ValueJa} onChange={(value) => setForm((current) => ({ ...current, heroStat3ValueJa: value }))} />
+            <TextInput label="指標 3 のラベル" value={form.heroStat3LabelJa} onChange={(value) => setForm((current) => ({ ...current, heroStat3LabelJa: value }))} />
           </div>
         </section>
 
@@ -228,7 +217,7 @@ export function OpsHomeSettingsEditor({
           <h3 className="text-lg font-semibold text-stone-950">主役コンテンツ選択</h3>
           <div className="grid gap-4 md:grid-cols-3">
             <label className="space-y-2 text-sm text-stone-700">
-              <span>Concept</span>
+              <span>コンセプト</span>
               <select className="field-shell" value={form.activeConceptId} onChange={(event) => setForm((current) => ({ ...current, activeConceptId: event.target.value }))}>
                 <option value="">未選択</option>
                 {options.concepts.map((option) => (
@@ -239,7 +228,7 @@ export function OpsHomeSettingsEditor({
               </select>
             </label>
             <label className="space-y-2 text-sm text-stone-700">
-              <span>Featured Box</span>
+              <span>主役ボックス</span>
               <select className="field-shell" value={form.featuredBoxId} onChange={(event) => setForm((current) => ({ ...current, featuredBoxId: event.target.value }))}>
                 <option value="">未選択</option>
                 {options.boxes.map((option) => (
@@ -250,7 +239,7 @@ export function OpsHomeSettingsEditor({
               </select>
             </label>
             <label className="space-y-2 text-sm text-stone-700">
-              <span>Featured Video</span>
+              <span>注目動画</span>
               <select className="field-shell" value={form.featuredVideoId} onChange={(event) => setForm((current) => ({ ...current, featuredVideoId: event.target.value }))}>
                 <option value="">未選択</option>
                 {options.videos.map((option) => (
@@ -264,35 +253,26 @@ export function OpsHomeSettingsEditor({
         </section>
 
         <section className="space-y-4 rounded-[1.5rem] border border-line bg-white/80 p-5">
-          <h3 className="text-lg font-semibold text-stone-950">視頻導線</h3>
+          <h3 className="text-lg font-semibold text-stone-950">動画導線</h3>
           <div className="grid gap-4 md:grid-cols-2">
-            <TextInput label="Kicker（ja）" value={form.featuredVideoKickerJa} onChange={(value) => setForm((current) => ({ ...current, featuredVideoKickerJa: value }))} />
-            <TextInput label="Kicker（zh-CN）" value={form.featuredVideoKickerZhCn} onChange={(value) => setForm((current) => ({ ...current, featuredVideoKickerZhCn: value }))} />
-            <TextInput label="Title（ja）" value={form.featuredVideoTitleJa} onChange={(value) => setForm((current) => ({ ...current, featuredVideoTitleJa: value }))} />
-            <TextInput label="Title（zh-CN）" value={form.featuredVideoTitleZhCn} onChange={(value) => setForm((current) => ({ ...current, featuredVideoTitleZhCn: value }))} />
-            <TextInput label="Description（ja）" value={form.featuredVideoDescriptionJa} onChange={(value) => setForm((current) => ({ ...current, featuredVideoDescriptionJa: value }))} textarea />
-            <TextInput label="Description（zh-CN）" value={form.featuredVideoDescriptionZhCn} onChange={(value) => setForm((current) => ({ ...current, featuredVideoDescriptionZhCn: value }))} textarea />
-            <TextInput label="CTA（ja）" value={form.featuredVideoCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, featuredVideoCtaLabelJa: value }))} />
-            <TextInput label="CTA（zh-CN）" value={form.featuredVideoCtaLabelZhCn} onChange={(value) => setForm((current) => ({ ...current, featuredVideoCtaLabelZhCn: value }))} />
-            <TextInput label="CTA Link" value={form.featuredVideoCtaHref} onChange={(value) => setForm((current) => ({ ...current, featuredVideoCtaHref: value }))} />
+            <TextInput label="キッカー" value={form.featuredVideoKickerJa} onChange={(value) => setForm((current) => ({ ...current, featuredVideoKickerJa: value }))} />
+            <TextInput label="タイトル" value={form.featuredVideoTitleJa} onChange={(value) => setForm((current) => ({ ...current, featuredVideoTitleJa: value }))} />
+            <TextInput label="説明" value={form.featuredVideoDescriptionJa} onChange={(value) => setForm((current) => ({ ...current, featuredVideoDescriptionJa: value }))} textarea />
+            <TextInput label="CTA" value={form.featuredVideoCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, featuredVideoCtaLabelJa: value }))} />
+            <TextInput label="CTA リンク" value={form.featuredVideoCtaHref} onChange={(value) => setForm((current) => ({ ...current, featuredVideoCtaHref: value }))} />
           </div>
         </section>
 
         <section className="space-y-4 rounded-[1.5rem] border border-line bg-white/80 p-5">
-          <h3 className="text-lg font-semibold text-stone-950">首頁末尾 CTA</h3>
+          <h3 className="text-lg font-semibold text-stone-950">ホーム末尾 CTA</h3>
           <div className="grid gap-4 md:grid-cols-2">
-            <TextInput label="Kicker（ja）" value={form.finalCtaKickerJa} onChange={(value) => setForm((current) => ({ ...current, finalCtaKickerJa: value }))} />
-            <TextInput label="Kicker（zh-CN）" value={form.finalCtaKickerZhCn} onChange={(value) => setForm((current) => ({ ...current, finalCtaKickerZhCn: value }))} />
-            <TextInput label="Title（ja）" value={form.finalCtaTitleJa} onChange={(value) => setForm((current) => ({ ...current, finalCtaTitleJa: value }))} />
-            <TextInput label="Title（zh-CN）" value={form.finalCtaTitleZhCn} onChange={(value) => setForm((current) => ({ ...current, finalCtaTitleZhCn: value }))} />
-            <TextInput label="Description（ja）" value={form.finalCtaDescriptionJa} onChange={(value) => setForm((current) => ({ ...current, finalCtaDescriptionJa: value }))} textarea />
-            <TextInput label="Description（zh-CN）" value={form.finalCtaDescriptionZhCn} onChange={(value) => setForm((current) => ({ ...current, finalCtaDescriptionZhCn: value }))} textarea />
-            <TextInput label="Primary CTA（ja）" value={form.finalPrimaryCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, finalPrimaryCtaLabelJa: value }))} />
-            <TextInput label="Primary CTA（zh-CN）" value={form.finalPrimaryCtaLabelZhCn} onChange={(value) => setForm((current) => ({ ...current, finalPrimaryCtaLabelZhCn: value }))} />
-            <TextInput label="Primary CTA Link" value={form.finalPrimaryCtaHref} onChange={(value) => setForm((current) => ({ ...current, finalPrimaryCtaHref: value }))} />
-            <TextInput label="Secondary CTA（ja）" value={form.finalSecondaryCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, finalSecondaryCtaLabelJa: value }))} />
-            <TextInput label="Secondary CTA（zh-CN）" value={form.finalSecondaryCtaLabelZhCn} onChange={(value) => setForm((current) => ({ ...current, finalSecondaryCtaLabelZhCn: value }))} />
-            <TextInput label="Secondary CTA Link" value={form.finalSecondaryCtaHref} onChange={(value) => setForm((current) => ({ ...current, finalSecondaryCtaHref: value }))} />
+            <TextInput label="キッカー" value={form.finalCtaKickerJa} onChange={(value) => setForm((current) => ({ ...current, finalCtaKickerJa: value }))} />
+            <TextInput label="タイトル" value={form.finalCtaTitleJa} onChange={(value) => setForm((current) => ({ ...current, finalCtaTitleJa: value }))} />
+            <TextInput label="説明" value={form.finalCtaDescriptionJa} onChange={(value) => setForm((current) => ({ ...current, finalCtaDescriptionJa: value }))} textarea />
+            <TextInput label="主 CTA" value={form.finalPrimaryCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, finalPrimaryCtaLabelJa: value }))} />
+            <TextInput label="主 CTA リンク" value={form.finalPrimaryCtaHref} onChange={(value) => setForm((current) => ({ ...current, finalPrimaryCtaHref: value }))} />
+            <TextInput label="副 CTA" value={form.finalSecondaryCtaLabelJa} onChange={(value) => setForm((current) => ({ ...current, finalSecondaryCtaLabelJa: value }))} />
+            <TextInput label="副 CTA リンク" value={form.finalSecondaryCtaHref} onChange={(value) => setForm((current) => ({ ...current, finalSecondaryCtaHref: value }))} />
           </div>
         </section>
 
@@ -310,8 +290,8 @@ export function OpsHomeSettingsEditor({
           </label>
         </section>
 
-        <CheckboxList title="首頁手動ニュース" options={options.news} value={form.featuredNewsIds} onChange={(value) => setForm((current) => ({ ...current, featuredNewsIds: value }))} />
-        <CheckboxList title="おすすめ礼盒" options={options.boxes} value={form.recommendedBoxIds} onChange={(value) => setForm((current) => ({ ...current, recommendedBoxIds: value }))} />
+        <CheckboxList title="ホーム手動ニュース" options={options.news} value={form.featuredNewsIds} onChange={(value) => setForm((current) => ({ ...current, featuredNewsIds: value }))} />
+        <CheckboxList title="おすすめボックス" options={options.boxes} value={form.recommendedBoxIds} onChange={(value) => setForm((current) => ({ ...current, recommendedBoxIds: value }))} />
 
         {status ? (
           <div

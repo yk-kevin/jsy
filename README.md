@@ -1,47 +1,49 @@
-# Gift Box Service Site Starter
+# Gift Box Service Site
 
-Single-repo starter for a Japan-market subscription gift box service site.
+本リポジトリは、「日本酒と旅するギフトボックス」向けサービスサイトの実装一式を管理するためのものです。  
+公開サイトと運用画面を同一リポジトリ内で管理しています。
 
-## Stack
+## 構成概要
+- 公開サイト
+- 会員登録 / ログイン / マイページ基盤
+- お問い合わせ / ニュースレター登録導線
+- 動画 / レシピ導線
+- `/ops` 配下の運用画面
+
+## 技術構成
 - Next.js App Router
 - TypeScript
 - Tailwind CSS
 - Prisma
-- Single repository for frontend + backend API routes
+- MySQL
+- Docker
 
-## Goal
-This repository is intentionally initialized as a **spec-first AI-native starter**.
-It is meant to be handed to Codex or another coding agent to continue implementation from the included specifications.
-
-## Included
-- Product spec and phased delivery plan
-- AI collaboration rules (`AGENTS.md`)
-- Architecture and information architecture docs
-- Phase 1 handoff decision log (`docs/phase1-handoff-decisions.md`)
-- Homepage visual asset replacement guide (`docs/homepage-asset-replacement-guide.md`)
-- Minimal Next.js app skeleton
-- API route placeholders for contact, registration, newsletter
-- Prisma schema placeholder for MVP entities
-
-## Recommended implementation order
-1. Read `specs/00-product-spec.md`
-2. Read `specs/01-phased-delivery-plan.md`
-3. Read `docs/information-architecture.md`
-4. Read `docs/content-model.md`
-5. Let Codex implement Phase 1 only
-
-## Local setup
+## ローカル起動
 ```bash
 npm install
 npm run dev
 ```
 
-## Mail and ops setup
-- `MAIL_DELIVERY_MODE=log` logs outgoing mail payloads to the server console in development.
-- `MAIL_DELIVERY_MODE=disabled` turns off mail delivery and will block newsletter confirmation completion.
-- `OPS_NOTIFICATION_EMAIL` is the destination for contact notification mail.
-- `OPS_ACCESS_TOKEN` enables the protected `/ops` operations screen.
+公開サイト:
+`http://localhost:3000`
 
-## Notes
-- This starter intentionally avoids overbuilding payments or a full subscription commerce flow in MVP.
-- Membership is scoped as a lightweight account and content/lead capture foundation first.
+運用画面:
+`http://localhost:3000/ops`
+
+## お客様向け資料
+- [サイトご利用案内](docs/site-usage.md)
+- [導入・デプロイ手順](docs/deployment.md)
+- [ご確認事項ヒアリングシート](docs/client-questionnaire.md)
+- [今後の検討事項整理](docs/client-next-steps.md)
+
+## 主な環境変数
+- `DATABASE_URL`: MySQL 接続先
+- `APP_URL`: サイトの公開 URL
+- `NEXT_PUBLIC_SITE_URL`: フロントエンド参照用の公開 URL
+- `OPS_ACCESS_TOKEN`: `/ops` 管理画面用トークン
+- `SESSION_COOKIE_NAME`: 会員ログイン用 Cookie 名
+- `OPS_SESSION_COOKIE_NAME`: 運用画面用 Cookie 名
+
+## 補足
+- この段階では決済や定期課金管理は含んでいません。
+- 日本語を基準にした公開サイト構成です。

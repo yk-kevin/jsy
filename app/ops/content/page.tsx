@@ -10,7 +10,7 @@ const cmsResourceMeta: Record<CmsResourceKey, { label: string; description: stri
   videos: { label: '動画', description: 'YouTube動画、説明、CTA、公開状態を管理します。' },
   'service-page': { label: 'サービスページ', description: 'サービス概要ページの固定セクションを管理します。' },
   'experience-page': { label: '体験ページ', description: '体験詳細ページの固定セクションを管理します。' },
-  'video-page-settings': { label: '動画ページ設定', description: '動画ページのヘッダーと月度推薦枠を管理します。' },
+  'video-page-settings': { label: '動画ページ設定', description: '動画ページのヘッダーと注目枠を管理します。' },
   faq: { label: 'FAQ項目', description: 'FAQの質問、回答、カテゴリ、ホーム表示を管理します。' },
   'faq-page': { label: 'FAQページ', description: 'FAQページ全体の見出しとホーム用文言を管理します。' },
 }

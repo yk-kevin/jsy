@@ -2,7 +2,7 @@
 
 Put homepage replacement assets in this folder using the exact filenames below.
 
-After assets are added, Codex should scan `public/assets/home/` and replace the current CSS placeholder visuals in:
+After assets are added, update the current placeholder visuals in:
 - `components/homepage-visuals.tsx`
 - `components/header.tsx`
 - `app/globals.css`
@@ -14,7 +14,6 @@ These are the minimum assets needed before showing the homepage to the client.
 public/assets/home/
   brand/
     logo-mark.svg
-    logo-horizontal.svg
   hero/
     hero-main.webp
     hero-video-thumbnail.webp
@@ -45,12 +44,6 @@ public/assets/home/
 - Used in the header circular mark.
 - SVG preferred.
 - Must remain readable at 48 x 48 px.
-
-### `brand/logo-horizontal.svg`
-- Horizontal logo lockup.
-- Used if we replace the text brand in the header.
-- SVG preferred.
-- Should include Japanese brand name if available.
 
 ### `hero/hero-main.webp`
 - Most important asset.
@@ -105,7 +98,7 @@ public/assets/home/
 1. Replace `hero/hero-main.webp`.
 2. Replace `box/*.webp`.
 3. Replace `hero/hero-video-thumbnail.webp`.
-4. Replace logo assets if available.
+4. Replace logo mark if needed.
 5. Replace `cta/member-cta-background.webp` if available.
 
 ## Acceptance Check
