@@ -29,7 +29,7 @@ spec:
         - name: aliyun-registry-secret
       containers:
         - name: web
-          image: dr-acr-registry.cn-hangzhou.cr.aliyuncs.com/dr-coffee/giftbox-service-site@sha256:b09d9eeb69ab5c0f0142e7631fed8e22e19338aa84550d036657a09962eaac83
+          image: dr-acr-registry.cn-hangzhou.cr.aliyuncs.com/dr-coffee/giftbox-service-site@sha256:879de755ce0b6a505aac04afc6e7791ba2e21d143385ee72922dd9198d4f94bf
           imagePullPolicy: Always
           ports:
             - name: http
@@ -82,8 +82,15 @@ kind: Ingress
 metadata:
   name: giftbox-service-site
   namespace: wukongim
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
 spec:
   ingressClassName: nginx
+  tls:
+    - hosts:
+        - giftbox-test.dr-coffee.com
+      secretName: giftbox-test-tls
   rules:
     - host: giftbox-test.dr-coffee.com
       http:

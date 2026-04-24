@@ -73,3 +73,18 @@
  GET /service 200 in 25ms
  GET /api/pages/service?locale=zh-CN 200 in 169ms
  GET /api/pages/service?locale=zh-CN 200 in 202ms
+ GET /api/pages/service?locale=ja 200 in 171ms
+ ✓ Compiled /experience in 496ms (717 modules)
+ GET /experience 200 in 600ms
+ GET /experience 200 in 32ms
+ ✓ Compiled /api/pages/experience in 176ms (705 modules)
+ GET /api/pages/experience?locale=ja 200 in 354ms
+ GET /api/pages/experience?locale=ja 200 in 398ms
+ GET /service 200 in 74ms
+ GET /api/pages/service?locale=ja 200 in 142ms
+ GET /api/pages/service?locale=ja 200 in 180ms
+ GET /faq 200 in 24ms
+ ✓ Compiled /api/faq in 116ms (438 modules)
+ GET /api/faq?locale=ja 200 in 340ms
+ GET /api/faq?locale=ja 200 in 362ms
+ GET /contact 200 in 54ms
