@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deploy Server Runbook"
+  short_description: "Use saved hosts and default app deployments to 160.16.89.206."
+  default_prompt: "Use the saved deployment server runbook to connect, verify, troubleshoot, and execute deployment tasks, defaulting application deployments to 160.16.89.206 unless the user says otherwise."
