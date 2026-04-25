@@ -38,7 +38,6 @@ export function Header() {
               <small>{headerCopy.tagline}</small>
             </span>
           </Link>
-
         </div>
 
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:gap-8">

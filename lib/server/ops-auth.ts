@@ -1,5 +1,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { cookies } from 'next/headers'
+import type { NextRequest } from 'next/server'
+import { shouldUseSecureCookies } from '@/lib/server/request'
 
 const DEFAULT_COOKIE_NAME = 'giftbox_ops_session'
 const OPS_SESSION_TTL_HOURS = 8
@@ -48,13 +50,13 @@ export function verifyOpsAccessToken(token: string) {
   return safeCompare(hashToken(token), hashToken(accessToken))
 }
 
-export async function createOpsSession() {
+export async function createOpsSession(input: Request | NextRequest) {
   const cookieStore = await cookies()
 
   cookieStore.set(getCookieName(), hashToken(getAccessToken()), {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: shouldUseSecureCookies(input),
     path: '/',
     expires: getExpiresAt(),
   })

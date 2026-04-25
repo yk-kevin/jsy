@@ -154,9 +154,11 @@ a {
   @apply flex items-center gap-3;
 }
 
-.brand-mark img {
+.brand-mark img,
+.brand-wordmark img {
   display: block;
   width: clamp(3rem, 5vw, 3.75rem);
+  max-width: 3.75rem;
   height: auto;
   object-fit: contain;
 }

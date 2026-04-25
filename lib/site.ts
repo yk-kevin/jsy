@@ -8,7 +8,7 @@ export function isLocale(value: unknown): value is Locale {
 
 export const siteConfig = {
   name: '酒と旅するギフトボックス',
-  description: '日本酒、郷土料理、レシピ動画をひと箱で届ける体験型ギフトボックスサービスです。',
+  description: '日本酒と郷土料理、レシピ動画をひと箱で届ける体験型ギフトボックスサービスです。',
   socials: [
     { label: 'YouTube', href: 'https://www.youtube.com/' },
     { label: 'Instagram', href: 'https://www.instagram.com/' },
@@ -48,22 +48,10 @@ export const siteConfig = {
       register: '会員登録',
     },
   },
-  localeSwitch: {
-    ja: {
-      label: '表示言語',
-      ja: '日本語',
-      zh: 'zh-CN（テスト）',
-    },
-    'zh-CN': {
-      label: '表示言語',
-      ja: '日本語',
-      zh: 'zh-CN（テスト）',
-    },
-  },
   footer: {
     ja: {
       note: '日本酒と食の体験を届けるギフトボックスサービスサイト',
-      description: '地域の酒蔵、郷土料理、レシピ動画をひとつにつなぎ、開封後も続く食卓体験として届けます。',
+      description: '地域の酒蔵と郷土料理、レシピ動画をひとつにつなぎ、開封後も続く食卓体験として届けます。',
       service: 'サービス',
       legal: '法務と案内',
       privacy: 'プライバシーポリシー',
@@ -74,7 +62,7 @@ export const siteConfig = {
     },
     'zh-CN': {
       note: '日本酒と食の体験を届けるギフトボックスサービスサイト',
-      description: '地域の酒蔵、郷土料理、レシピ動画をひとつにつなぎ、開封後も続く食卓体験として届けます。',
+      description: '地域の酒蔵と郷土料理、レシピ動画をひとつにつなぎ、開封後も続く食卓体験として届けます。',
       service: 'サービス',
       legal: '法務と案内',
       privacy: 'プライバシーポリシー',

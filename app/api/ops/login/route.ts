@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     )
   }
 
-  await createOpsSession()
+  await createOpsSession(request)
 
   return NextResponse.json({
     ok: true,
